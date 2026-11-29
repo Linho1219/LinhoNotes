@@ -9,6 +9,7 @@
   - [摄影测量基础](./摄影测量基础/) <Tag orange>更新中</Tag>
   - [遥感原理与应用](./遥感原理与应用/) <Tag orange>更新中</Tag>
   - [地图制图基础](./地图制图基础/) <Tag orange>更新中</Tag>
+  - [空间数据库](./空间数据库/) <Tag orange>更新中</Tag>
 - 选修课程
   - [测绘 CAD 制图](./CAD制图/) <Tag orange>更新中</Tag>
   - [计算机图形学](./计算机图形学/) <Tag orange>更新中</Tag>
