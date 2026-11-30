@@ -80,6 +80,8 @@
   @include color-span('olive', var(--ln-c-olive));
   @include color-span('cyan', var(--ln-c-cyan));
   @include color-span('teal', var(--ln-c-teal));
+  @include color-span('claret', var(--ln-c-claret));
+  @include color-span('brown', var(--ln-c-brown));
   @include color-span('gray', var(--ln-c-gray));
 }
 
