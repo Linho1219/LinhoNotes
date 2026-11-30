@@ -119,11 +119,11 @@ watch([plotRef, () => props.graphHeight, () => props.graphWidth], render)
   filter: hue-rotate(30deg) brightness(75%);
   .dark & {
     filter: hue-rotate(30deg) invert(100%) hue-rotate(180deg) brightness(133%);
-    .annotations {
+    :deep(.annotations) {
       filter: contrast(30%);
     }
   }
-  .fn-text {
+  :deep(.fn-text) {
     filter: brightness(60%) saturate(150%);
   }
   &.disable-zoom :deep(.zoom-and-drag) {
