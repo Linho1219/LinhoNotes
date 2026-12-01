@@ -32,7 +32,7 @@
     "@nolebase/vitepress-plugin-highlight-targeted-heading": "^2.21.1",
     "@octokit/rest": "^22.0.1",
     "@rolldown/pluginutils": "^1.1.1",
-    "@tsconfig/node22": "^22.0.7",
+    "@tsconfig/node26": "^26.0.2",
     "@types/base-64": "^1.0.2",
     "@types/blueimp-md5": "^2.18.2",
     "@types/js-yaml": "^4.0.9",
