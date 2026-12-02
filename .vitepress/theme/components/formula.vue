@@ -1,26 +1,44 @@
 <template>
-  <div v-if="display" class="formula-block" v-html="html"></div>
-  <span v-else class="formula-inline" v-html="html"></span>
+  <template v-if="!errorMessage">
+    <div v-if="display" class="formula-block" v-html="html"></div>
+    <span v-else class="formula-inline" v-html="html"></span>
+  </template>
+  <template v-else>
+    <div v-if="display" class="graph-error caution custom-block github-alert">
+      <p class="custom-block-title">公式渲染错误</p>
+      <pre>{{ errorMessage }}</pre>
+    </div>
+    <code v-else class="graph-error caution custom-block github-alert">{{ errorMessage }}</code>
+  </template>
 </template>
 
 <script setup lang="ts">
 import { mathMacros } from '#shared/math'
 import katex from 'katex'
 import 'katex/contrib/mhchem'
+import { ref } from 'vue'
 
 const props = defineProps<{
   code: string
   display?: boolean
 }>()
 
-const html = katex.renderToString(props.code, {
-  displayMode: props.display,
-  macros: mathMacros,
-  output: 'html',
-  strict: false,
-  throwOnError: true,
-  trust: false,
-})
+const errorMessage = ref('')
+const html = ref('')
+
+try {
+  html.value = katex.renderToString(props.code, {
+    displayMode: props.display,
+    macros: mathMacros,
+    output: 'html',
+    strict: false,
+    throwOnError: true,
+    trust: false,
+  })
+} catch (error) {
+  if (import.meta.env.PROD) throw error
+  errorMessage.value = error instanceof Error ? error.message : String(error)
+}
 </script>
 
 <style lang="scss">
