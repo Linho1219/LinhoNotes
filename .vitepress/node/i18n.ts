@@ -22,7 +22,7 @@ export const themeI18n: DefaultTheme.Config = {
 export const miscI18n = {
   editLink: '在 GitHub 上查看此页',
   outline: '本页大纲',
-  lastUpdated: '最后更新于',
+  lastUpdated: '最后修改于',
   searchPlaceHolder: '输入关键词',
   searchBtnText: '搜索',
   share: '分享',
