@@ -56,12 +56,20 @@ const renderCache = {
 const getCssVar = (name: string) =>
   getComputedStyle(document.documentElement).getPropertyValue(name).replaceAll(/\n\s*/g, '')
 
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null
+
+const padding = 3
+
 async function renderMarkmap(): Promise<RenderResult> {
   const vpFontFamilyBase = getCssVar('--vp-font-family-base')
   const vpFontFamilyMono = getCssVar('--vp-font-family-mono')
 
   const { root, frontmatter } = parse(props.code)
-  const { options, warnings } = resolveRenderOptions({ theme: minimalTheme }, frontmatter.markmap)
+  const fmOptions = isObject(frontmatter.markmap) ? frontmatter.markmap : {}
+  if ((fmOptions.theme === 'classic' || fmOptions.theme === 'cards') && !fmOptions.color)
+    fmOptions.color = ['#888']
+  const { options, warnings } = resolveRenderOptions({ theme: minimalTheme }, fmOptions)
   if (warnings.length) throw new Error(`Invalid markmap frontmatter: ${warnings.join('; ')}`)
   const markmapTheme = options.theme ?? minimalTheme
   const output = await renderTreeAsync(root, {
@@ -77,15 +85,15 @@ async function renderMarkmap(): Promise<RenderResult> {
   const svg = toSVGString(output, {
     background: false,
     colorScheme: colorScheme.value,
-    padding: 0,
+    padding,
   }).replace(
     /(?<=<svg[^>]+)width=".+?" height=".+?"/,
-    `width="100%" style="max-width: ${output.bounds.width}px;"`,
+    `width="100%" style="max-width: ${output.bounds.width + padding * 2}px;"`,
   )
   return {
     svg,
-    width: output.bounds.width,
-    height: output.bounds.height,
+    width: output.bounds.width + padding * 2,
+    height: output.bounds.height + padding * 2,
   }
 }
 
