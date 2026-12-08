@@ -92,7 +92,7 @@ export default {
   },
   markdown: {
     languages: [gdb, wkt],
-    languageAlias: { graph: 'json5' },
+    languageAlias: { bas: 'vb' },
     preConfig: mdCodeFenceProcessHook,
     config: (md) => {
       md.use(groupIconMdPlugin)
