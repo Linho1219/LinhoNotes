@@ -1,3 +1,5 @@
+Const PI As Double = 3.141592653589793
+
 ' === 科赫雪花生成 ===
 Sub DrawKochSnowflake()
   Dim depth As Integer
@@ -42,8 +44,6 @@ Sub KochRecursive(p1() As Double, p2() As Double, _
 
   ' pc：向量 (dx,dy) 顺时针旋转 60deg 后加到 pa 上
   ' 顶点按逆时针排列，顺时针旋转即为朝外凸起
-  Dim PI As Double
-  PI = 4 * Atn(1)
   Dim cs As Double, sn As Double
   cs = Cos(PI / 3)
   sn = Sin(PI / 3)

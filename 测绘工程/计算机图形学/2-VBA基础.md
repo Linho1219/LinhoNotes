@@ -1,38 +1,301 @@
 # 2 VBA 基础
 
-## VBA 语法基础
+## Hello World
 
-VBA 中，**关键字不区分大小写**，变量名默认区分大小写。整体上，VBA 是 Pascal 风格，即首字母大写、词首字母大写，例如 `MsgBox`。不过为了方便，大部分代码中声明变量时还是使用驼峰或下划线命名。
+在 AutoCAD 中执行 `VBAIDE` 命令，即可唤出 VBA 开发环境。如果报错，需要按提示下载 AutoCAD VBA 环境。
 
-通常格式化工具会将可识别的关键字和命令修改为首字母大写、其他小写的形式，例如 AutoCAD 的 VBA 编辑环境就会在换行时自动修改大小写。
+![](./images/vbaide.png)
 
-VBA 每行一个语句，结尾不加分号。若要将语句拆分至多行，需要在行尾添加续行符 `_`。
+双击左侧的 `ThisDrawing`，激活右侧的代码编辑区。填入：
 
-### 注释
+```vb
+Sub HelloWorld()
+  Debug.Print "Hello world!"
+End Sub
+```
 
-使用 `'` 表示单行注释。VBA 没有多行注释。
+点击工具栏中的 $\boxed{\blacktriangleright}$ 按钮，或按键盘上的 <kbd>F5</kbd>，即可看到下方的「立即窗口」中显示 `Hello world!`。如果下方没有「立即窗口」，可以点击菜单栏的 视图 → 立即窗口，或按 <kbd>Ctrl</kbd> <kbd>G</kbd> 唤出。
+
+恭喜你成功运行了一个 AutoCAD VBA 程序！
+
+这里的 `Sub` 是过程（subroutine）的意思，可以理解为一个不返回值的函数。我们稍后详细介绍。类似于 C++，VB 中的逻辑代码应该放在函数（`Sub` 和后续会提到的 `Function`）中，顶层的全局部分放置变量与类型定义。后续的示例代码会省略 `Sub` 的定义，运行时需要在外层加上。
+
+VB 中，**关键字不区分大小写**，变量名默认区分大小写。整体上，VBA 是 Pascal 风格，即词首字母大写、其他小写，例如 `MsgBox`。不过为了方便，大部分代码中声明变量时还是使用驼峰或下划线命名。
+
+通常，格式化工具会将可识别的关键字和命令修改为 Pascal 风格，例如 AutoCAD 的 VBA 编辑环境就会在换行时自动修改大小写。
+
+每行一个语句，结尾不加分号。若要将语句拆分至多行，需要在行尾添加续行符 `_`。
+
+使用 `'` 表示单行注释。VB 没有多行注释。
 
 ```vb
 ' 这是注释
 ```
 
-### 变量与数据类型
+## 变量与数据类型
+
+### 变量
 
 模块顶部应始终添加 `Option Explicit`，表示在使用变量前必须声明。地位类似于 JS 的 `'use strict'`。
 
-使用 `Dim <变量名> As <类型名>` 声明变量，可以同时声明多个：`Dim <变量名1> As <类型名1>, <变量名2> As <类型名2>`。**变量声明时不能按值初始化**，变量初始值为对应类型的初始值。
+声明变量和常量的语法：
 
-使用 `Const <常量名> As <类型名> = <值>` 声明常量。常量在声明时必须一并提供值。
+```vb
+' 声明一个变量：
+Dim 变量名 As 类型名
+
+' 同时声明多个变量：
+Dim 变量名1 As 类型名1, 变量名2 As 类型名2
+```
+
+**变量声明时不能按值初始化**，变量初始值为对应类型的初始值。
+
+### 数据类型
 
 基本类型：
 
-- `Integer`：16 位整数（历史原因），少用
-- `Long`：32 位整数，通常整数用这个
-- `Single`：单精度浮点数
-- `Double`：双精度浮点数
-- `String`：字符串，长度任意
-- `Boolean`：布尔值，比较特别的是占 2 字节
+- `Integer`：16 位整数（历史原因），少用；默认值为零
+- `Long`：32 位整数，通常整数用这个；默认值为零
+- `Single`：单精度浮点数；默认值为零
+- `Double`：双精度浮点数；默认值为零
+- `String`：字符串，长度任意；默认值为空字符串
+- `Boolean`：布尔值，占 2 字节；默认值为假
 - `Date`：时间戳
 - `Variant`：可变类型，类似 C++ 的 `std::any`，性能较差
 
 未显式指定类型的变量默认为 `Variant` 类型。
+
+普通变量使用 `=` 赋值。
+
+例如：
+
+```vb
+Option Explicit
+
+Dim x As Double, y As Double, z As Double
+x = 453210.5
+y = 3876540.8
+z = 125.3
+
+Dim rotationAngle As Double
+rotationAngle = 45.5
+
+Dim pointColor As Long
+pointColor = 1
+
+Dim layerName As String
+layerName = "地形-等高线"
+
+Dim isVisible As Boolean
+isVisible = True
+```
+
+- 数字字面量直接写出，会按需发生自动转换，也可以手动在数字结尾添加符号来指定类型，例如 `20#`、`15.5!` 等。有四种后缀：
+
+  | 后缀 | 类型      |
+  | ---- | --------- |
+  | `%`  | `Integer` |
+  | `&`  | `Long`    |
+  | `!`  | `Single`  |
+  | `#`  | `Double`  |
+
+  因此 `1.0` 等效于 `1#`。
+
+- 字符串字面量使用双引号 `"` 括起
+
+- 布尔型字面量为 `True` 和 `False`
+
+### 常量
+
+常量必须提供初始值。常量声明语法：
+
+```vb
+Const 常量名 As 类型名 = 值
+```
+
+例如：
+
+```vb
+Const PI As Double = 3.141592653589793
+Const DEG_TO_RAD As Double = PI / 180
+Const RAD_TO_DEG As Double = 180 / PI
+
+Const COLOR_RED As Long = 1
+Const COLOR_BLUE As Long = 5
+Const COLOR_GREEN As Long = 3
+
+Const MAP_SCALE As Long = 1000
+
+Const X_MIN As Double = 450000
+Const X_MAX As Double = 460000
+```
+
+> [!tip]
+>
+> VB 的 `Const` 常量类似于 C++ 的编译期常量 `constexpr`，不能由运行时决定。
+>
+> ```vb
+> Const PI As Double = 4 * Atn(1) ' [!code error]
+> ' 编译错误: 要求常数表达式
+> ```
+>
+> VB 没有内建的圆周率 $\pi$ 常量。所以最佳实践就是朴素地硬编码：
+>
+> ```vb
+> Const PI As Double = 3.141592653589793
+> ```
+
+### 数组
+
+提供定长数组、定长多维数组和变长数组。可以使用 `LBound(数组[, 维度])` 和 `UBound(数组[, 维度])` 查询数组指定维度的最小和最大值，**注意维数从 `1` 开始**。
+
+```vb
+' 定长数组
+Dim fixedArr(0 To 9) As Double
+Debug.Print LBound(fixedArr) ' 0
+Debug.Print UBound(fixedArr) ' 9
+
+' 定长多维数组
+Dim matrix(0 To 19, 0 To 29) As Double
+Debug.Print UBound(matrix) ' 19
+Debug.Print UBound(matrix, 1) ' 19
+Debug.Print UBound(matrix, 2) ' 29
+
+' 变长数组
+Dim dynamicArr() As Double, n As Integer
+n = 39
+' 重新分配空间，不复制数据
+ReDim dynamicArr(0 To n)
+' 重新分配空间，复制数据
+ReDim Preserve dynamicArr(0 To 2 * n)
+```
+
+使用 `ReDim` 对变长数组重新分配空间后，会开辟新的连续内存空间，默认不会把原有的数据复制到新位置。使用 `ReDim Preserve` 时，原有数据将复制到新位置。
+
+数组使用圆括号 `()` 访问元素。
+
+例如：
+
+```vb
+Dim elevations(0 To 99) As Double
+elevations(0) = 125.3
+elevations(1) = 126.7
+
+Dim matrix(0 To 9, 0 To 9) As Double
+matrix(0, 0) = 1
+
+Dim coords() As Double
+Dim nPts As Long
+nPts = 500
+ReDim coords(0 To nPts)
+coords(0) = 1
+
+ReDim coords(0 To nPts + 1) ' 重分配，不复制数据
+Debug.Print coords(0) ' 0
+coords(0) = 2
+
+ReDim Preserve coords(0 To nPts + 2) ' 重分配，复制数据
+Debug.Print coords(0) ' 2
+```
+
+> [!tip]
+>
+> 变长数组第一次 `ReDim` 之前不能操作。
+>
+> ```vb
+> Dim dynamicArr() As Double
+> Debug.Print LBound(dynamicArr) ' [!code error]
+> ' 运行时错误'9': 下标越界
+> ```
+
+## 运算符
+
+整体优先级为 算术运算符 > 比较运算符 > 逻辑运算符，和常见语言是一致的。
+
+### 算术运算符
+
+| 算符  | 含义       | 示例                 |
+| ----- | ---------- | -------------------- |
+| `+`   | 加         | `2 + 1` → 3          |
+| `-`   | 减         | `3 - 1` → 2          |
+| `*`   | 乘         | `2 * 2` → 4          |
+| `/`   | 浮点除     | `9 / 4` → 2.25       |
+| `\`   | 整数除     | `9 \ 4` → 2          |
+| `Mod` | 整数模     | `9 Mod 4` → 1        |
+| `^`   | 幂         | `2 ^ 3` → 8          |
+| `&`   | 字符串连接 | `"a" & "b"` → `"ab"` |
+
+### 比较运算符
+
+| 运算符 | 含义     |
+| ------ | -------- |
+| `=`    | 等于     |
+| `<>`   | 不等于   |
+| `>`    | 大于     |
+| `<`    | 小于     |
+| `>=`   | 大于等于 |
+| `<=`   | 小于等于 |
+
+数值比较大小，字符串比较字典序。
+
+### 逻辑运算符
+
+| 运算符 | 含义     |
+| ------ | -------- |
+| `Not`  | 逻辑非   |
+| `And`  | 逻辑与   |
+| `Or`   | 逻辑或   |
+| `Xor`  | 逻辑异或 |
+
+优先级为 `Not` > `And` > `Or` > `Xor`。
+
+## 流程控制
+
+### 判断语句
+
+`If-Then-Else` 语句：
+
+```vb
+' 单行
+If elevation > 500 Then pointColor = 1
+
+' 多行，结尾需要添加 End If
+If elevation > 300 Then
+  pointColor = 2
+End If
+
+If elevation > 200 Then
+  pointColor = 3
+ElseIf elevation > 100 Then
+  pointColor = 4
+Else
+  pointColor = 5
+End If
+```
+
+`Select-Case` 语句（类似 switch-case 但不会 fall-through；默认分支使用 `Case Else`）：
+
+```vb
+Select Case name
+  Case "IAcadLine": nLines = nLines + 1
+  Case "IAcadCircle": nCircles = nCircles + 1
+  Case "IAcadLWPolyline": nPolylines = nPolylines + 1
+  Case "IAcadPoint": nPoints = nPoints + 1
+  Case Else: nOthers = nOthers + 1
+End Select
+```
+
+### 循环语句
+
+`For-Next`：已知循环次数
+
+```vb
+For i = 0 To 2
+  For j = 0 To 2
+    Debug.Print i & "," & j
+  Next j
+Next i
+```
+
+
+

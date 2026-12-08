@@ -1,3 +1,5 @@
+Const PI As Double = 3.141592653589793
+
 Sub DrawSweepSolid1()
   ' --- 1. 平移扫描：创建 L 形拉伸实体 ---
   ' 定义 L 形截面 (多段线)
@@ -51,8 +53,6 @@ Sub DrawSweepSolid2()
 
   ' 旋转角度：2*PI (360deg)
   Dim revolvedSolid As Acad3DSolid
-  Dim PI As Double ' AutoCAD VBA 没有内置的 PI 常量，需要自己定义
-  PI = 4 * Atn(1)
   Set revolvedSolid = ThisDrawing.ModelSpace.AddRevolvedSolid( _
     regionObj(0), axisPt, axisDir, 2 * PI)
 
