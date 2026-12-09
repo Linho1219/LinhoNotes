@@ -24,7 +24,10 @@ VB 中，**关键字不区分大小写**，变量名默认区分大小写。整�
 
 通常，格式化工具会将可识别的关键字和命令修改为 Pascal 风格，例如 AutoCAD 的 VBA 编辑环境就会在换行时自动修改大小写。
 
-每行一个语句，结尾不加分号。若要将语句拆分至多行，需要在行尾添加续行符 `_`。
+正常情况下，每行一个语句，结尾不加分号。
+
+- 若要将一个语句拆分至多行，需要在行尾添加续行符 `_`
+- 若要将多个语句写在同一行中（压行），使用 `:` 分隔
 
 使用 `'` 表示单行注释。VB 没有多行注释。
 
@@ -208,6 +211,18 @@ Debug.Print coords(0) ' 2
 > ' 运行时错误'9': 下标越界
 > ```
 
+除了这两种数组之外，还有一个 `Array` 函数可以构造 `Variant` 型数组：
+
+```vb
+Dim arr As Variant
+arr = Array(10, 20, 30, 40, 50)
+
+Dim names As Variant
+names = Array("Alice", "Bob", "Castorice")
+```
+
+`Array` 函数会自动创建一个以 `0` 为下界的数组，并将各参数依次存入数组元素中。在一般操作中其与正常数组的行为一致。
+
 ## 运算符
 
 整体优先级为 算术运算符 > 比较运算符 > 逻辑运算符，和常见语言是一致的。
@@ -253,7 +268,7 @@ Debug.Print coords(0) ' 2
 
 ### 判断语句
 
-`If-Then-Else` 语句：
+`If-Then-Else` 语句（注意 `ElseIf` 中间连在一起，没有空格）：
 
 ```vb
 ' 单行
@@ -287,9 +302,10 @@ End Select
 
 ### 循环语句
 
-`For-Next`：已知循环次数
+`For-Next`：已知循环次数（范围）
 
 ```vb
+Dim i As Integer, j As Integer
 For i = 0 To 2
   For j = 0 To 2
     Debug.Print i & "," & j
@@ -297,5 +313,21 @@ For i = 0 To 2
 Next i
 ```
 
+`Do While-Loop`：根据条件终止循环
 
+```vb
+Dim k As Integer
+Do While k < 5
+  k = k + 1
+  Debug.Print k
+Loop
+```
 
+`For Each-Next`：遍历集合对象（注意 `For` 和 `Each` 之间有空格）
+
+```vb
+Dim ent As AcadEntity
+For Each ent In ThisDrawing.ModelSpace
+  Debug.Print ent.Layer
+Next ent
+```
