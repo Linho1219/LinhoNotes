@@ -614,3 +614,65 @@ For Each ent In ss
 Next ent
 ss.Delete
 ```
+
+选择集对象提供了多种方法，适用于不同的选择场景：
+
+- `Select(acSelectionSetAll)`：选中模型空间中的所有对象
+- `SelectAtPoint(Point, filterType, filterData)`：选中经过指定坐标点的所有对象
+- `SelectByPolygon(Mode, PointsArray, filterType, filterData)`：按交叉窗口或多边形区域选择对象
+- `SelectOnScreen(filterType, filterData)`：暂停程序，由用户在屏幕上通过框选或点选方式选择对象
+
+其中的 `filterType` 和 `filterData` 为选择过滤器，是两个长度一致的数组，同索引的键与值一一对应，基于 AutoCAD DXF 组码筛选，常用组码有：
+
+- 组码 `0`：实体类型，如 `"LINE"`（直线）、`"CIRCLE"`（圆）、`"LWPOLYLINE"`（轻型多义线）
+- 组码 `8`：图层名称
+- 组码 `62`：对象颜色，如 `1`（红色）、`3`（绿色）
+- 组码 `6`：线型名称，如 `"DASHED"`
+
+### 图层
+
+```vb
+Dim lyr As AcadLayer
+Set lyr = ThisDrawing.Layers.Add("等高线")
+lyr.Color = acGreen
+Set ThisDrawing.ActiveLayer = lyr
+lyr.Lock = True
+' 遍历：For Each lyr In ThisDrawing.Layers ... Next lyr
+```
+
+`ThisDrawing.Layers` 的属性与方法：
+
+- `.Count` 图层数
+- `.Item(名称或索引)` 获取图层
+- `.Add(名称)` 添加图层
+
+图层的属性与方法：
+
+- `.LayerOn` 开关
+- `.Freeze` 冻结
+- `.Lock` 锁定
+- `.Delete` 删除
+
+### 坐标系与输入
+
+WCS 是固定的世界坐标系，UCS 是用户自定义坐标系。`UserCoordinateSystems.Add(原点, X轴上一点, Y轴上一点, 名称)` 创建 UCS，三个点均以 WCS 坐标表示；`ActiveUCS` 切换当前 UCS。图形方法所需坐标系应以具体接口为准；例如 `AddLine` 使用 WCS，UCS 点需先用 `Utility.TranslateCoordinates` 转换。删除 UCS 前应先切换到其他坐标系。
+
+`Utility.GetPoint([基点], [提示])` 交互取点，返回坐标数组；`Utility.Prompt` 在命令行输出提示。`Utility.GetString` 获取字符串，`DistanceToReal`、`AngleToReal` 可将指定格式的字符串转为数值。
+
+角度换算：弧度 = 度 × π / 180；度 = 弧度 × 180 / π。图形单位对应米或毫米等含义由绘图约定决定。
+
+### 系统变量与命令
+
+`ThisDrawing.GetVariable(名称)` 读取系统变量，`SetVariable 名称, 值` 设置。常用变量：`CLAYER` 当前图层、`OSMODE` 对象捕捉、`GRIDMODE` 栅格、`ORTHOMODE` 正交、`AUNITS` / `AUPREC` 角度格式与精度、`LUNITS` / `LUPREC` 长度格式与精度。
+
+`OSMODE` 为位掩码：`1` 端点、`2` 中点、`4` 圆心，可相加组合。临时修改时先保存原值，结束后恢复。
+
+```vb
+Dim oldMode As Variant
+oldMode = ThisDrawing.GetVariable("OSMODE")
+ThisDrawing.SetVariable "OSMODE", 0
+' 执行操作
+ThisDrawing.SetVariable "OSMODE", oldMode
+```
+
+`ThisDrawing.SendCommand` 可向 AutoCAD 发送命令，例如 `ThisDrawing.SendCommand "_CIRCLE 100,100 50 " & vbCr`；空格和 `vbCr` 可作为命令输入的确认。
