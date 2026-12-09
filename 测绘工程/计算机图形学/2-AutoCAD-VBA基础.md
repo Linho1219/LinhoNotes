@@ -1,4 +1,4 @@
-# 2 VBA 基础
+# 2 AutoCAD VBA 基础
 
 ## Hello World
 
@@ -18,7 +18,7 @@ End Sub
 
 恭喜你成功运行了一个 AutoCAD VBA 程序！
 
-这里的 `Sub` 是过程（subroutine）的意思，可以理解为一个不返回值的函数。我们稍后详细介绍。类似于 C++，VB 中的逻辑代码应该放在函数（`Sub` 和后续会提到的 `Function`）中，顶层的全局部分放置变量与类型定义。后续的示例代码会省略 `Sub` 的定义，运行时需要在外层加上。
+这里的 `Sub` 是过程（subroutine）的意思，可以理解为一个不返回值的函数。我们稍后详细介绍。类似于 C++，VB 中的逻辑代码应该放在过程 `Sub` 和后续会提到的函数 `Function` 中，顶层的全局部分放置变量与类型定义。后续的示例代码会省略 `Sub` 的定义，运行时需要在外层加上。
 
 VB 中，**关键字不区分大小写**，变量名默认区分大小写。整体上，VBA 是 Pascal 风格，即词首字母大写、其他小写，例如 `MsgBox`。不过为了方便，大部分代码中声明变量时还是使用驼峰或下划线命名。
 
@@ -331,3 +331,120 @@ For Each ent In ThisDrawing.ModelSpace
   Debug.Print ent.Layer
 Next ent
 ```
+
+## 过程与函数
+
+### 基本语法
+
+可以将过程 `Sub` 理解为无返回值的函数，函数 `Function` 理解为有返回值的函数。可以通过加 `Public` 或 `Private` 控制其是否在模块外也可使用。
+
+```vb
+' 过程定义
+[Public/Private] Sub 过程名(参数列表)
+  ' 语句
+End Sub
+
+' 过程调用（两种语法等效）
+过程名 参数列表
+Call 过程名(参数列表)
+
+' 函数定义
+[Public/Private] Function 函数名(参数列表) As 返回值类型
+  ' 语句
+  函数名 = 返回值
+End Function
+
+' 函数调用
+函数名(参数列表)
+```
+
+例如：
+
+```vb
+' 过程：根据输入坐标绘制测量控制点（无返回值）
+Public Sub DrawControlPoint(X As Double, Y As Double, Pname As String)
+  Dim Center(0 To 2) As Double
+  Center(0) = X
+  Center(1) = Y
+  Center(2) = 0
+  ' 绘制控制点圆圈
+  ThisDrawing.ModelSpace.AddCircle Center, 0.5
+  ' 绘制点名字注记
+  ThisDrawing.ModelSpace.AddText Pname, Center, 1.2
+End Sub
+
+' 调用过程
+DrawControlPoint 100, 200, "A"
+Call DrawControlPoint (100, 200, "A")
+
+' 函数：计算平面两点间距离
+Public Function Distance(X1 As Double, Y1 As Double, _
+    X2 As Double, Y2 As Double) As Double
+  Distance = Sqr((X2 - X1) ^ 2 + (Y2 - Y1) ^ 2)
+End Function
+
+' 调用函数
+Dim d As Double
+d = Distance(100, 200, 300, 400)
+```
+
+### 参数传递
+
+参数传递有传址 `ByRef` 和传值 `ByVal` 两种，**默认为传址**。
+
+```vb
+Sub addByVal(ByVal x As Long)
+  x = x + 1
+End Sub
+
+Sub addByRef(x As Long) ' 也可写作 ByRef x As Long
+  x = x + 1
+End Sub
+
+Sub test()
+  Dim foo As Long
+  Debug.Print foo ' 0
+  addByVal foo
+  Debug.Print foo ' 0
+  addByRef foo
+  Debug.Print foo ' 1
+End Sub
+```
+
+参数表结尾可以定义可选参数：
+
+```vb
+Sub DrawText(X As Double, Y As Double, Optional TextHeight As Double = 2.5)
+  ' ...
+End Sub
+```
+
+数组作为参数时，不指定数组容量。
+
+```vb
+Sub DrawPoints(Pts() As Double, Count As Integer)
+  Dim i As Integer
+  For i = 1 To Count
+    Dim C(0 To 2) As Double
+    C(0) = Pts(i, 1)
+    C(1) = Pts(i, 2)
+    ThisDrawing.ModelSpace.AddCircle C, 0.4
+  Next i
+End Sub
+```
+
+### 宏与过程
+
+`Public` 的过程成为 AutoCAD 宏。
+
+执行命令 `VBARUN`，将显示宏弹窗，使用鼠标选择宏并点击运行。命令 `-VBARUN` 不显示弹窗，后加宏名即可直接运行。
+
+例如有过程：
+
+```vb
+Public Sub test()
+  MsgBox "Hello world!"
+End Sub
+```
+
+则可在 AutoCAD 中使用 `-VBARUN test` 命令执行。
