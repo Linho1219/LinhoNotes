@@ -208,7 +208,7 @@ Debug.Print coords(0) ' 2
 > ```vb
 > Dim dynamicArr() As Double
 > Debug.Print LBound(dynamicArr) ' [!code error]
-> ' 运行时错误'9': 下标越界
+> ' 运行时错误 '9': 下标越界
 > ```
 
 除了这两种数组之外，还有一个 `Array` 函数可以构造 `Variant` 型数组：
@@ -240,6 +240,13 @@ names = Array("Alice", "Bob", "Castorice")
 | `^`   | 幂         | `2 ^ 3` → 8          |
 | `&`   | 字符串连接 | `"a" & "b"` → `"ab"` |
 
+注意：`/`、`\`、`Mod` 三种除法在除数为零时均会报错。
+
+```vb
+MsgBox 1 / 0 ' [!code error]
+' 运行时错误 '11': 除数为零
+```
+
 ### 比较运算符
 
 | 运算符 | 含义     |
@@ -262,7 +269,7 @@ names = Array("Alice", "Bob", "Castorice")
 | `Or`   | 逻辑或   |
 | `Xor`  | 逻辑异或 |
 
-优先级为 `Not` > `And` > `Or` > `Xor`。
+优先级为 `Not` > `And` > `Or` > `Xor`。
 
 ## 流程控制
 
@@ -388,6 +395,23 @@ Dim d As Double
 d = Distance(100, 200, 300, 400)
 ```
 
+使用 `Exit Sub`（`Exit Function`）提前跳出过程（函数）。
+
+```vb
+Function foo(num As Long) As Boolean
+  If num = 42 Then
+    foo = True
+    Exit Function
+  End If
+  foo = False
+End Function
+
+Sub test()
+  Debug.Print foo(10) ' False
+  Debug.Print foo(42) ' True
+End Sub
+```
+
 ### 参数传递
 
 参数传递有传址 `ByRef` 和传值 `ByVal` 两种，**默认为传址**。
@@ -448,3 +472,145 @@ End Sub
 ```
 
 则可在 AutoCAD 中使用 `-VBARUN test` 命令执行。
+
+## 错误处理
+
+VBA 中使用 `On Error` 语句规定错误处理方式，其生效范围是从该语句开始，直到下一个 `On Error` 语句修改它的行为，或是直到过程（或函数）结束。
+
+有三种选项：
+
+- `On Error Resume Next`：忽略错误，继续执行
+- `On Error GoTo 标签`：发生错误后，跳转到指定标签
+- `On Error GoTo 0`：关闭当前过程的错误处理，恢复默认错误行为
+
+例如：
+
+```vb
+Sub test1()
+  On Error Resume Next
+  Dim a As Double, b As Double
+  a = 1 / 0 ' 错误忽略，继续执行
+
+  On Error GoTo 0
+  b = 1 / 0  ' [!code error]
+  ' 运行时错误 '11': 除数为零
+End Sub
+
+Sub test2()
+  On Error GoTo ErrorHandler
+  Dim a As Double
+  a = 1 / 0 ' 跳转到 ErrorHandler
+  Exit Sub
+
+ErrorHandler:
+  Debug.Print "发生错误：" & Err.Description
+  ' 打印 发生错误：除数为零
+End Sub
+```
+
+注意若使用 `On Error GoTo 标签`，则错误处理代码前需要添加 `Exit Sub`，
+
+## AutoCAD 对象模型
+
+AutoCAD 通过对象模型操作图形。对象有**属性**（如颜色）、**方法**（如创建、删除）和事件。AutoCAD 中使用 `ThisDrawing` 代表当前图形文档，其常用属性有：
+
+- `ThisDrawing.ModelSpace`：模型空间，包含全部图形实体
+- `ThisDrawing.Layers`：图层集合
+- `ThisDrawing.SelectionSets`：选择集集合
+- `ThisDrawing.Utility`：用户交互与单位转换工具
+
+AutoCAD 中图形实体的通用类型为 `AcadEntity`，也有更具体的类型例如 `AcadPoint`、`AcadLine`。对于不熟悉的类型，可以在编辑器中右键点击属性或对象，选择「快速信息」，即可看到对应的类型。
+
+使用 `TypeOf...Is` 在代码中判断对象类型：
+
+```vb
+Dim ent As AcadEntity
+Dim count As Long
+For Each ent In ThisDrawing.ModelSpace
+  If TypeOf ent Is AcadLine Then
+    count = count + 1
+  End If
+Next ent
+MsgBox "共有 " & count & "个 AcadLine"
+```
+
+**特别地，对于对象变量，赋值需要使用 `Set` 关键字**：
+
+```vb
+Dim ms As AcadModelSpace
+
+' 正确：使用 Set
+Set ms = ThisDrawing.ModelSpace
+
+' 错误：直接赋值
+ms = ThisDrawing.ModelSpace ' [!code error]
+' 编译错误: 参数不可选
+```
+
+### 创建图形
+
+坐标使用含三个 `Double` 元素的数组表示 $(X,Y,Z)$，点坐标使用世界坐标系 WCS。角度参数使用弧度，距离使用图形单位。
+
+- 创建点：`ModelSpace.AddPoint(点)`
+- 创建直线：`ModelSpace.AddLine(起点, 终点)`
+- 创建圆：`ModelSpace.AddCircle(圆心, 半径)`
+- 创建圆弧：`ModelSpace.AddArc(圆心, 半径, 起始角, 终止角)`
+
+例如：
+
+```vb
+Dim p1(0 To 2) As Double, p2(0 To 2) As Double
+p2(0) = 300: p2(1) = 200
+
+Dim line As AcadLine
+Set line = ThisDrawing.ModelSpace.AddLine(p1, p2)
+
+line.Color = acBlue
+line.Lineweight = acLnWt050 ' 0.50 mm
+line.Layer = "辅助线" ' 图层须已存在
+line.Update ' 更新对象显示
+ThisDrawing.Regen acActiveViewport ' 重生成当前视口
+```
+
+常用属性和方法：
+
+- 颜色 `.Color`，可以使用如 `acRed`、`acGreen`、`acBlue` 等颜色常量
+- 图层 `.Layer`
+- 删除 `.Delete()`
+
+### 拾取与选择集
+
+`ThisDrawing.Utility.GetEntity` 用于交互拾取一个实体，返回对象和拾取点。
+
+```vb
+Dim ent As AcadEntity, pickPt As Variant
+ThisDrawing.Utility.GetEntity ent, pickPt, "请选择直线: "
+If TypeOf ent Is AcadLine Then
+  ent.Color = acGreen
+  ent.Update
+End If
+```
+
+在需要同时对多个图形对象进行批量操作时，逐个拾取的 `GetEntity` 方法效率较低。AutoCAD **选择集**对象用于批量选择、过滤和处理实体，既支持用户在屏幕上框选，也支持程序按几何条件或属性条件自动筛选。
+
+使用 `ThisDrawing.SelectionSets.Add` 方法创建选择集。选择集将保存在图形数据库中，名称必须唯一。使用后，调用 `Delete` 方法删除选择集本身，**删除选择集不会删除其中的图形**。
+
+```vb
+Dim ss As AcadSelectionSet, ent As AcadEntity
+Dim filterType(0 To 1) As Integer, filterData(0 To 1) As Variant
+
+' 如已有名为 SS1 的选择集，将其删除
+On Error Resume Next
+ThisDrawing.SelectionSets.Item("SS1").Delete
+On Error GoTo 0
+
+Set ss = ThisDrawing.SelectionSets.Add("SS1")
+filterType(0) = 0: filterData(0) = "LINE"
+filterType(1) = 8: filterData(1) = "辅助线"
+ss.SelectOnScreen filterType, filterData
+For Each ent In ss
+  ent.Color = acRed
+  ent.Update
+Next ent
+ss.Delete
+```
