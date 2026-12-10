@@ -653,17 +653,16 @@ lyr.Lock = True
 - `.Lock` 锁定
 - `.Delete` 删除
 
-### 坐标系与输入
-
-WCS 是固定的世界坐标系，UCS 是用户自定义坐标系。`UserCoordinateSystems.Add(原点, X轴上一点, Y轴上一点, 名称)` 创建 UCS，三个点均以 WCS 坐标表示；`ActiveUCS` 切换当前 UCS。图形方法所需坐标系应以具体接口为准；例如 `AddLine` 使用 WCS，UCS 点需先用 `Utility.TranslateCoordinates` 转换。删除 UCS 前应先切换到其他坐标系。
-
-`Utility.GetPoint([基点], [提示])` 交互取点，返回坐标数组；`Utility.Prompt` 在命令行输出提示。`Utility.GetString` 获取字符串，`DistanceToReal`、`AngleToReal` 可将指定格式的字符串转为数值。
-
-角度换算：弧度 = 度 × π / 180；度 = 弧度 × 180 / π。图形单位对应米或毫米等含义由绘图约定决定。
-
 ### 系统变量与命令
 
-`ThisDrawing.GetVariable(名称)` 读取系统变量，`SetVariable 名称, 值` 设置。常用变量：`CLAYER` 当前图层、`OSMODE` 对象捕捉、`GRIDMODE` 栅格、`ORTHOMODE` 正交、`AUNITS` / `AUPREC` 角度格式与精度、`LUNITS` / `LUPREC` 长度格式与精度。
+AutoCAD 提供了 `ThisDrawing.GetVariable(名称)` 方法用于读取系统变量，`SetVariable 名称, 值` 用于设置变量。常用变量有：
+
+- `CLAYER` 当前图层
+- `OSMODE` 对象捕捉
+- `GRIDMODE` 栅格
+- `ORTHOMODE` 正交绘图
+- `AUNITS` / `AUPREC` 角度格式与精度
+- `LUNITS` / `LUPREC` 长度格式与精度
 
 `OSMODE` 为位掩码：`1` 端点、`2` 中点、`4` 圆心，可相加组合。临时修改时先保存原值，结束后恢复。
 
@@ -675,4 +674,10 @@ ThisDrawing.SetVariable "OSMODE", 0
 ThisDrawing.SetVariable "OSMODE", oldMode
 ```
 
-`ThisDrawing.SendCommand` 可向 AutoCAD 发送命令，例如 `ThisDrawing.SendCommand "_CIRCLE 100,100 50 " & vbCr`；空格和 `vbCr` 可作为命令输入的确认。
+使用 `ThisDrawing.SendCommand` 方法发送 AutoCAD 命令，例如：
+
+```vb
+ThisDrawing.SendCommand "_CIRCLE 100,100 50 " & vbCr
+```
+
+空格和 `vbCr` 可作为命令输入的确认。
