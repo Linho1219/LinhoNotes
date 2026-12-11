@@ -1,4 +1,4 @@
-﻿Option Explicit
+Option Explicit
 ' 在模块中定义边信息：边表 ET 与活动边表 AET 的公共元素类型
 Public Type EdgeInfo
 yMin As Long ' 边的最小 y 值（ET 桶号，即该边加入 AET 的扫描线）
