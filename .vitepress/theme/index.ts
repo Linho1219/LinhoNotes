@@ -39,6 +39,7 @@ export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp: async ({ app }) => {
+    app.component('CodeTree', defineAsyncComponent(() => import('@theme/features/code-tree/code-tree.vue')))
     app.component('Mermaid', Mermaid)
     app.component('Markmap', Markmap)
     app.component('Plot', Plot)

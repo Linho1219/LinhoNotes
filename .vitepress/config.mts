@@ -1,3 +1,4 @@
+import codeTree from './node/markdown/code-tree.ts'
 import site from '#shared/site.json' with { type: 'json' }
 import { miscI18n, searchI18n, themeI18n } from './node/i18n.ts'
 import mdPlot from './node/markdown/codeblock-plugin.ts'
@@ -108,6 +109,7 @@ export default {
         .use(...createContainer('example', '例', { numbered: true, themeAlias: ['note'] }, md))
         .use(mdGfmAlertPlugin)
         .use(mdPlot)
+        .use(codeTree)
         .use(mdAutoSpacing)
     },
   },
