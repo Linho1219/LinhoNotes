@@ -52,13 +52,14 @@ const selected = computed(() => {
 
 <style lang="scss" scoped>
 .code-tree {
-  --height-control: 450px;
+  --height-control: 35rem;
   height: var(--height-control);
   display: grid;
   grid-template-columns: minmax(9em, 30%) minmax(0, 1fr);
   margin-block: 1rem;
   overflow: hidden;
   border: 1px solid var(--vp-c-divider);
+  background-color: var(--vp-c-bg);
   border-radius: 8px;
   --indent-size: 1.2em;
 }
@@ -67,14 +68,14 @@ const selected = computed(() => {
   height: var(--height-control);
   box-sizing: border-box;
   overflow: auto;
-  margin: 0;
+  margin: 0 !important;
   padding: 0.5em;
   border-inline-end: 1px solid var(--vp-c-divider);
 }
 
 .code-tree-entry {
   align-items: center;
-  margin: 0 0;
+  margin: 0;
   padding: 0.3em 0.6em;
   position: relative;
   white-space: nowrap;
@@ -148,10 +149,15 @@ const selected = computed(() => {
       margin-inline-end: 0.4em;
     }
   }
-  :deep(.code-block) {
-    overflow: auto;
-    margin: 0;
-    border-radius: 0;
+  :deep(.code-block.code-block) {
+    margin: 0 !important;
+    border-radius: 0 !important;
+    pre.shiki {
+      padding: 1rem 0;
+      code{
+        padding: 0 1rem;
+      }
+    }
   }
 }
 
