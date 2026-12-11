@@ -66,9 +66,9 @@ function createClangFormatter() {
 const formatClang = createClangFormatter()
 
 export const codeFormatProcessHook: CodeFenceProcessHook = (token) => {
-  if (/:escape-format\b/.test(token.info)) return null
-  const language = token.info.trim()
-  const prettierParser = prettierParsers.get(language)
+  const language = token.info.trim().toLowerCase()
+  if (/:escape-format\b/.test(language)) return null
+  const prettierParser = prettierParsers.get(language.match(/^[a-zA-Z]+\b/)?.[0] ?? language)
   const clangMatch = clangLanguages.test(language)
   if (!prettierParser && !clangMatch) return null
 
