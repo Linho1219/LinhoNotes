@@ -1,23 +1,21 @@
 Option Explicit
-'=====================================================================
-' 5.5.3 多边形的区域填充算法（种子填充，教学示例代码）
-'=====================================================================
-'================== 1. 程序入口宏 ==================
-Sub DrawPolygonRegionFill()
+
+' 程序入口宏
+Public Sub DrawPolygonRegionFill()
   Dim xsD() As Double, ysD() As Double
   Dim xs() As Long, ys() As Long
   Dim n As Long, i As Long, j As Long
-  ' ---- 步骤 A：复用第 3 章 3.7.4 通用取点函数输入多边形顶点
-  ' （≥4 个，整数网格）----
+  ' 步骤 A：复用第 3 章 3.7.4 通用取点函数输入多边形顶点
+  ' （≥4 个，整数网格）
   If Not GetPointsByUserInput(xsD, ysD, n, 4, "多边形顶点") Then Exit Sub
-  ' ---- Double → Long 转换：第 5 章算法均采用整数网格坐标 ----
+  ' Double → Long 转换：第 5 章算法均采用整数网格坐标
   ' （VBA 不允许把 Double 数组直接传给 Long 数组参数；
   ' 函数默认 snapGrid=True，坐标已四舍五入到整数，转换无精度损失）
   ReDim xs(1 To n) : ReDim ys(1 To n)
   For i = 1 To n
     xs(i) = CLng(xsD(i)) : ys(i) = CLng(ysD(i))
   Next i
-  ' ---- 步骤 B：用户点取多边形内部的种子点 ----
+  ' 步骤 B：用户点取多边形内部的种子点
   Dim seedPt As Variant
   Dim seedX As Long, seedY As Long
   On Error Resume Next
@@ -32,7 +30,7 @@ Sub DrawPolygonRegionFill()
     MsgBox "种子点不在多边形内部！请重新点取。", vbExclamation
     Exit Sub
   End If
-  ' ---- 步骤 C：让用户在命令行选择填充算法与连通性（关键字方式，无对话框）----
+  ' 步骤 C：让用户在命令行选择填充算法与连通性（关键字方式，无对话框）
   ' 提示格式: [简单4连通(S)/简单8连通(J)/扫描线4连通(C)] <S>:
   ' 用户直接键入 S / J / C（大小写均可）或按 Enter 接受默认 S
   Dim choice As String
@@ -54,7 +52,7 @@ Sub DrawPolygonRegionFill()
         vbExclamation
       Exit Sub
   End Select
-  ' ---- 步骤 D：计算包围盒，绘制单位网格 ----
+  ' 步骤 D：计算包围盒，绘制单位网格
   Dim xMin As Long, xMax As Long, yMin As Long, yMax As Long
   Dim p1(0 To 2) As Double, p2(0 To 2) As Double
   xMin = xs(1) : xMax = xs(1) : yMin = ys(1) : yMax = ys(1)
@@ -65,7 +63,7 @@ Sub DrawPolygonRegionFill()
     yMax = MaxVal(CDbl(yMax), CDbl(ys(i)))
   Next i
   DrawGrid xMin - 1, xMax + 1, yMin - 1, yMax + 1
-  ' ---- 绘制多边形边界（蓝色实线）与顶点（绿色圆点），首尾自动闭合 ----
+  ' 绘制多边形边界（蓝色实线）与顶点（绿色圆点），首尾自动闭合
   For i = 1 To n
     j = (i Mod n) + 1
     p1(0) = xs(i) : p1(1) = ys(i) : p1(2) = 0
@@ -73,7 +71,7 @@ Sub DrawPolygonRegionFill()
     DrawSeg p1, p2, acBlue
     DrawEndpoint p1
   Next i
-  ' ---- 步骤 E：调用选定的填充算法 ----
+  ' 步骤 E：调用选定的填充算法
   If algo = "simple4" Then
     FillPolygonSimpleSeed xs, ys, n, seedX, seedY, 4
   ElseIf algo = "simple8" Then
@@ -82,7 +80,8 @@ Sub DrawPolygonRegionFill()
     FillPolygonScanlineSeed xs, ys, n, seedX, seedY
   End If
 End Sub
-'================ 2. 射线法：判定像素 (x, y) 是否在多边形内 ================
+
+' 射线法：判定像素 (x, y) 是否在多边形内
 Function IsInsidePolygon(ByVal x As Double, ByVal y As Double, _
     xs() As Long, ys() As Long, ByVal n As Long) As Boolean
   ' 经典射线法：从 (x, y) 向 +x 方向发水平射线，
@@ -107,16 +106,15 @@ Function IsInsidePolygon(ByVal x As Double, ByVal y As Double, _
   Next i
   IsInsidePolygon = inside
 End Function
-'================== 3. 简单种子填充算法（栈式 4/8-连通）==================
+
+' 简单种子填充算法（栈式 4/8-连通）
 Sub FillPolygonSimpleSeed(xs() As Long, ys() As Long, _
     ByVal n As Long, _
     ByVal seedX As Long, ByVal seedY As Long, _
     ByVal connectivity As Long)
-  ' 教材 5.5.3 节(2)：
   ' ① 将种子点压入栈
   ' ② 弹出像素，若在多边形内且未填充：标记 + 邻接入栈（4 或 8 方向）
   ' ③ 重复直到栈空
-  '
   ' 缺点：每个像素入栈一次，栈空间消耗大；扫描线版本可显著减少栈深度。
   Const STACK_CAP As Long = 100000
   Dim stackX(1 To STACK_CAP) As Long
@@ -169,16 +167,15 @@ Sub FillPolygonSimpleSeed(xs() As Long, ys() As Long, _
     End If
   Loop
 End Sub
-'================= 4. 扫描线种子填充算法（高效栈式 4-连通）=================
+
+' 扫描线种子填充算法（高效栈式 4-连通）
 Sub FillPolygonScanlineSeed(xs() As Long, ys() As Long, _
     ByVal n As Long, ByVal seedX As Long, ByVal seedY As Long)
-  ' 教材 5.5.3 节(3)：以"扫描线段"为栈元素，大幅减少入栈次数。
   ' ① 弹出种子点 (cx, cy)
   ' ② 沿当前扫描线 y 向左右两侧连续填充，得到区间 [xL, xR]
   ' ③ 检查相邻扫描线 y±1：若区间内有"内部且未填充"的像素段，
   ' 仅取每段最左像素作新种子压栈
   ' ④ 重复直到栈空
-  '
   ' 与简单种子填充相比：每个种子点对应一段连续像素，因此栈深度
   ' 通常仅为多边形高度级（约 10-100），而非像素总数。
   Const STACK_CAP As Long = 100000
@@ -254,13 +251,15 @@ Sub FillPolygonScanlineSeed(xs() As Long, ys() As Long, _
     End If
   Loop
 End Sub
-'================== 5. 栈原语（与简单/扫描线种子填充共用）==================
+
+' 栈原语（与简单/扫描线种子填充共用）
 Sub PushPoint(stackX() As Long, stackY() As Long, ByRef top As Long, _
     ByVal x As Long, ByVal y As Long)
   top = top + 1
   stackX(top) = x
   stackY(top) = y
 End Sub
+
 Function PopPoint(stackX() As Long, stackY() As Long, _
     ByRef top As Long, ByRef x As Long, ByRef y As Long) As Boolean
   If top < 1 Then

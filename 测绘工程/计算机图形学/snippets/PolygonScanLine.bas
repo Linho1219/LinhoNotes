@@ -1,26 +1,28 @@
 Option Explicit
+
 ' 在模块中定义边信息：边表 ET 与活动边表 AET 的公共元素类型
 Public Type EdgeInfo
-yMin As Long ' 边的最小 y 值（ET 桶号，即该边加入 AET 的扫描线）
-yMax As Long ' 边的最大 y 值（扫描线到达 ymax 后该边从 AET 删除）
-x As Double ' 边与当前扫描线交点的 x 坐标（初始为较低端点的 x）
-invSlope As Double ' 斜率的倒数 1/k = Δx/Δy
+  yMin As Long ' 边的最小 y 值（ET 桶号，即该边加入 AET 的扫描线）
+  yMax As Long ' 边的最大 y 值（扫描线到达 ymax 后该边从 AET 删除）
+  x As Double ' 边与当前扫描线交点的 x 坐标（初始为较低端点的 x）
+  invSlope As Double ' 斜率的倒数 1/k = Δx/Δy
 End Type
-'================== 1. 程序入口宏 ==================
-Sub DrawPolygonScanLine()
+
+' 程序入口宏
+Public Sub DrawPolygonScanLine()
   Dim xsD() As Double, ysD() As Double
   Dim xs() As Long, ys() As Long
   Dim n As Long, i As Long, j As Long
-  ' ---- 通用取点函数输入多边形顶点（≥4 个，整数网格）----
+  ' 通用取点函数输入多边形顶点（≥4 个，整数网格）
   If Not GetPointsByUserInput(xsD, ysD, n, 4, "多边形顶点") Then Exit Sub
-  ' ---- Double → Long 转换：第 5 章算法均采用整数网格坐标 ----
+  ' Double → Long 转换：第 5 章算法均采用整数网格坐标
   ' （VBA 不允许把 Double 数组直接传给 Long 数组参数；
   ' 函数默认 snapGrid=True，坐标已四舍五入到整数，转换无精度损失）
   ReDim xs(1 To n) : ReDim ys(1 To n)
   For i = 1 To n
     xs(i) = CLng(xsD(i)) : ys(i) = CLng(ysD(i))
   Next i
-  ' ---- 计算多边形包围盒，绘制单位网格 ----
+  ' 计算多边形包围盒，绘制单位网格
   Dim xMin As Long, xMax As Long, yMin As Long, yMax As Long
   xMin = xs(1) : xMax = xs(1) : yMin = ys(1) : yMax = ys(1)
   For i = 2 To n
@@ -30,7 +32,7 @@ Sub DrawPolygonScanLine()
     yMax = MaxVal(CDbl(yMax), ysD(i))
   Next i
   DrawGrid xMin - 1, xMax + 1, yMin - 1, yMax + 1
-  ' ---- 绘制多边形边界（蓝色实线）与顶点（绿色圆点），首尾自动闭合 ----
+  ' 绘制多边形边界（蓝色实线）与顶点（绿色圆点），首尾自动闭合
   Dim p1(0 To 2) As Double, p2(0 To 2) As Double
   For i = 1 To n
     j = (i Mod n) + 1 ' 下一个顶点，i = n 时回到 1（闭合）
@@ -39,23 +41,24 @@ Sub DrawPolygonScanLine()
     DrawSeg p1, p2, acBlue
     DrawEndpoint p1
   Next i
-  ' ---- 调用扫描线填充核心算法，填充多边形内部像素（红点）----
+  ' 调用扫描线填充核心算法，填充多边形内部像素（红点）
   ScanLineFillPolygon xs, ys, n
 End Sub
-'================== 2. 扫描线填充核心算法 ==================
+
+' 扫描线填充核心算法
 Sub ScanLineFillPolygon(xs() As Long, ys() As Long, ByVal n As Long)
   Dim edges() As EdgeInfo, edgeCount As Long
   Dim yMin As Long, yMax As Long
   Dim aet() As EdgeInfo, aetCount As Long
   Dim nextEdge As Long, scanY As Long, i As Long, keep As Long
-  ' ---- 步骤①：构建边表 ET（剔除水平边，按 ymin 升序模拟桶结构）----
+  ' 步骤①：构建边表 ET（剔除水平边，按 ymin 升序模拟桶结构）
   BuildEdgeTable xs, ys, n, edges, edgeCount, yMin, yMax
   If edgeCount = 0 Then Exit Sub ' 全部为水平边（退化多边形）
-  ' ---- 步骤②：初始化活动边表 AET 为空 ----
+  ' 步骤②：初始化活动边表 AET 为空
   ReDim aet(1 To edgeCount) ' AET 容量上界 = 边数
   aetCount = 0
   nextEdge = 1 ' ET 游标（edges 已按 yMin 升序）
-  ' ---- 步骤③④：从最低扫描线开始，逐条向上扫描 ----
+  ' 步骤③④：从最低扫描线开始，逐条向上扫描
   For scanY = yMin To yMax - 1
     ' (a) 将 ET 中 ymin = scanY 的边加入 AET
     Do While nextEdge <= edgeCount
@@ -93,7 +96,8 @@ Sub ScanLineFillPolygon(xs() As Long, ys() As Long, ByVal n As Long)
     End If
   Next scanY
 End Sub
-'================== 3. 填充单条扫描线上的像素区间 ==================
+
+' 填充单条扫描线上的像素区间
 Sub FillSpan(ByVal scanY As Long, _
     ByVal xLeft As Double, ByVal xRight As Double)
   ' 一对"奇-偶"交点 (xLeft, xRight) 之间的像素属于多边形内部。
@@ -106,7 +110,8 @@ Sub FillSpan(ByVal scanY As Long, _
     DrawPixel CDbl(i), CDbl(scanY)
   Next i
 End Sub
-'================== 4. 构建边表 ET ==================
+
+' 构建边表 ET
 Sub BuildEdgeTable(xs() As Long, ys() As Long, ByVal n As Long, _
     edges() As EdgeInfo, ByRef edgeCount As Long, _
     ByRef yMin As Long, ByRef yMax As Long)
@@ -147,7 +152,8 @@ Sub BuildEdgeTable(xs() As Long, ys() As Long, ByVal n As Long, _
     Next j
   Next i
 End Sub
-'================== 5. 活动边表按交点 x 排序 ==================
+
+' 活动边表按交点 x 排序
 Sub SortAETByX(aet() As EdgeInfo, ByVal aetCount As Long)
   ' 冒泡排序（稳定）：将 AET 的前 aetCount 条边按当前交点 x 升序排列，
   ' 排序后 AET 中各边的 x 即该扫描线上从小到大的交点序列。

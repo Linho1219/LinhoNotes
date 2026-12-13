@@ -19,7 +19,7 @@ Public Sub DrawLineBresenham()
   ' 绘制单位网格
   DrawGrid xMin, xMax, yMin, yMax
   ' 执行 Bresenham 光栅化
-  BresenhamRasterize pt1, pt2
+  BresenhamCore pt1, pt2
 End Sub
 
 ' Bresenham 直线光栅化核心算法
@@ -27,7 +27,8 @@ End Sub
 ' 算法分两种情况：
 ' |k| < 1 — 沿 X 方向步进，中点判据决定 Y 是否步进
 ' |k| >= 1 — 沿 Y 方向步进，中点判据决定 X 是否步进
-Private Sub BresenhamRasterize(pt1 As Variant, pt2 As Variant)
+Sub BresenhamCore(pt1 As Variant, _
+    pt2 As Variant)
   ' 将端点取整到网格坐标
   Dim x1 As Long, y1 As Long, x2 As Long, y2 As Long
   x1 = CLng(Round(pt1(0)))

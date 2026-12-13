@@ -1,7 +1,7 @@
 Const PI As Double = 3.141592653589793
 
 ' === 科赫雪花生成 ===
-Sub DrawKochSnowflake()
+Public Sub DrawKochSnowflake()
   Dim depth As Integer
   depth = 4 ' 迭代深度，3*4^4=768 条线段
 

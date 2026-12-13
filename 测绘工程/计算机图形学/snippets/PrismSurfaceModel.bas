@@ -1,5 +1,5 @@
 ' === 创建三棱柱的多边形表面模型 ===
-Sub DrawPrismSurfaceModel()
+Public Sub DrawPrismSurfaceModel()
   ' 顶点表：6 个顶点，每 3 个元素依次为一个顶点的 (x,y,z)
   Dim v(0 To 17) As Double
   ' 底面：V1(0,0,0)、V2(10,0,0)、V3(5,8,0)

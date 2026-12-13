@@ -1,5 +1,5 @@
 ' === CSG构造实体几何法: 带圆孔的方板 ===
-Sub DrawCSGSolid()
+Public Sub DrawCSGSolid()
   ' 目标: 创建一块方板，中心打一个圆柱孔
   ' CSG树: 最终实体 = 长方体 - 圆柱体
 

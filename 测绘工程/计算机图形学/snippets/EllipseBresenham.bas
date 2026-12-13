@@ -1,12 +1,12 @@
 Option Explicit
 
-Sub DrawEllipseBresenham()
+Public Sub DrawEllipseBresenham()
   ' 椭圆中心固定为原点，输入长半轴 a 与短半轴 b
   Const x0 As Long = 0
   Const y0 As Long = 0
   Dim a As Long, b As Long
-  a = ThisDrawing.Utility.GetInteger("请输入椭圆的长半轴 a（整数）:")
-  b = ThisDrawing.Utility.GetInteger("请输入椭圆的短半轴 b（整数）:")
+  a = ThisDrawing.Utility.GetInteger("输入整数长半轴a:")
+  b = ThisDrawing.Utility.GetInteger("输入整数短半轴b:")
   If a < 1 Or b < 1 Then
     MsgBox "长/短半轴必须为正整数", vbExclamation
     Exit Sub
@@ -23,11 +23,11 @@ Sub DrawEllipseBresenham()
   DrawIdealEllipse x0, y0, a, b
   DrawGrid - a - 1, a + 1, - b - 1, b + 1
   ' 调用中点 Bresenham 核心算法，绘制离散像素（红点）
-  EllipseMidpointRasterize x0, y0, a, b
+  EllipseMidpointCore x0, y0, a, b
 End Sub
 
 ' 中点 Bresenham 椭圆核心算法，四倍化整数形式
-Sub EllipseMidpointRasterize(x0 As Long, y0 As Long, _
+Sub EllipseMidpointCore(x0 As Long, y0 As Long, _
     a As Long, b As Long)
   Dim x As Long, y As Long
   Dim D As Long, D1 As Long
@@ -45,7 +45,8 @@ Sub EllipseMidpointRasterize(x0 As Long, y0 As Long, _
       D = D + 4 * b2 * (2 * x + 3)
     Else
       ' 选 Pd(x+1, y-1)
-      D = D + 4 * b2 * (2 * x + 3) + 4 * a2 * ( - 2 * y + 2)
+      D = D + 4 * b2 * (2 * x + 3) _
+            + 4 * a2 * (-2 * y + 2)
       y = y - 1
     End If
     x = x + 1
@@ -58,11 +59,12 @@ Sub EllipseMidpointRasterize(x0 As Long, y0 As Long, _
     DrawEllipseFourSymmetry x0, y0, x, y
     If D1 < 0 Then
       ' 选 Pu(x+1, y-1)
-      D1 = D1 + 4 * b2 * (2 * x + 2) + 4 * a2 * ( - 2 * y + 3)
+      D1 = D1 + 4 * b2 * (2 * x + 2) _
+              + 4 * a2 * (-2 * y + 3)
       x = x + 1
     Else
       ' 选 Pd(x, y-1)
-      D1 = D1 + 4 * a2 * ( - 2 * y + 3)
+      D1 = D1 + 4 * a2 * (-2 * y + 3)
     End If
     y = y - 1
   Loop

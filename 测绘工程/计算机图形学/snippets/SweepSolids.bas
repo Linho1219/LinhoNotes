@@ -1,6 +1,6 @@
 Const PI As Double = 3.141592653589793
 
-Sub DrawSweepSolid1()
+Public Sub DrawSweepSolid1()
   ' --- 1. 平移扫描：创建 L 形拉伸实体 ---
   ' 定义 L 形截面 (多段线)
   Dim lPts(0 To 11) As Double
@@ -26,7 +26,7 @@ Sub DrawSweepSolid1()
   MsgBox "L 形拉伸体创建完成"
 End Sub
 
-Sub DrawSweepSolid2()
+Public Sub DrawSweepSolid2()
   ' --- 2. 旋转扫描：创建花瓶形旋转体 ---
   ' 定义旋转截面(多段线近似花瓶轮廓)
   Dim rPts(0 To 13) As Double

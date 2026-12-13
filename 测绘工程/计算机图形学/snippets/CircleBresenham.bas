@@ -1,9 +1,9 @@
 Option Explicit
 
-Sub DrawCircleBresenham()
+Public Sub DrawCircleBresenham()
   ' 输入半径，圆心固定为原点 (0, 0)
   Dim r As Long
-  r = ThisDrawing.Utility.GetInteger("请输入圆的半径（整数）:")
+  r = ThisDrawing.Utility.GetInteger("输入整数半径:")
   If r < 1 Then
     MsgBox "半径必须为正整数", vbExclamation
     Exit Sub
@@ -16,11 +16,11 @@ Sub DrawCircleBresenham()
   DrawIdealCircle r
   DrawGrid - r - 1, r + 1, - r - 1, r + 1
   ' 调用中点 Bresenham 核心算法，绘制离散像素（红点）
-  CircleBresenhamRasterize r
+  CircleBresenhamCore r
 End Sub
 
 ' 中点 Bresenham 核心算法，四倍形式
-Sub CircleBresenhamRasterize(r As Long)
+Sub CircleBresenhamCore(r As Long)
   Dim x As Long, y As Long
   Dim D As Long
   Dim pt(0 To 2) As Double
@@ -63,6 +63,7 @@ End Sub
 Sub DrawIdealCircle(r As Long)
   Dim pCircle As AcadCircle
   Dim pCenter(0 To 2) As Double
-  Set pCircle = ThisDrawing.ModelSpace.AddCircle(pCenter, r)
+  Set pCircle = ThisDrawing.ModelSpace
+                           .AddCircle(pCenter, r)
   pCircle.color = acBlue
 End Sub

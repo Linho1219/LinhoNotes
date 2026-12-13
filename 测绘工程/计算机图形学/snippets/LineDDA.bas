@@ -19,12 +19,12 @@ Public Sub DrawLineDDA()
   ' 绘制单位网格
   DrawGrid xMin, xMax, yMin, yMax
   ' 执行 DDA 光栅化
-  DDARasterize pt1, pt2, xMin, yMin
+  DDACore pt1, pt2, xMin, yMin
 End Sub
 
 ' DDA 直线光栅化核心算法
 ' 在网格上逐像素标记直线经过的栅格（红色圆）
-Private Sub DDARasterize(pt1 As Variant, pt2 As Variant, _
+Sub DDACore(pt1 As Variant, pt2 As Variant, _
     xMin As Double, yMin As Double)
   Dim dx As Double, dy As Double, steps As Double
   dx = pt2(0) - pt1(0)

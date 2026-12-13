@@ -1,5 +1,5 @@
 ' === 创建基本图元示例 ===
-Sub DrawBasicPrimitives()
+Public Sub DrawBasicPrimitives()
   Dim pt(0 To 2) As Double
   Dim i As Integer
 
