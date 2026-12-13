@@ -9,11 +9,25 @@ interface Entry {
 }
 const props = defineProps<{ items: Entry[]; initial: string }>()
 const current = ref(props.initial)
+
+const allFolders = computed(() => {
+  const folders: string[] = []
+  const collectFolders = (entries: Entry[]) =>
+    entries.forEach((entry) => {
+      if (!entry.children) return
+      folders.push(entry.path)
+      collectFolders(entry.children)
+    })
+  collectFolders(props.items)
+  return folders
+})
+
 const ancestors = (path: string) =>
   path
     .split('/')
     .slice(0, -1)
     .map((_, i, parts) => parts.slice(0, i + 1).join('/'))
+
 const selected = computed(() => {
   let entries = props.items
   for (const path of ancestors(current.value))
@@ -31,19 +45,19 @@ const selected = computed(() => {
       :items="items"
       :get-key="(entry) => entry.path"
       :model-value="selected"
-      :default-expanded="ancestors(initial)"
+      :default-expanded="allFolders"
     >
       <TreeItem
         v-for="item in flattenItems"
         :key="item._id"
         v-bind="item.bind"
         class="code-tree-entry"
-        :style="{ marginInlineStart: `calc(${item.level - 1} * var(--indent-size))` }"
+        :style="{ '--indent-level': item.level - 1 }"
         @select.prevent="item.value.slot && (current = item.value.path)"
       >
-        <span v-if="item.value.children" class="code-tree-folder" aria-hidden="true"></span>
-        <span v-else class="code-tree-file" :data-title="item.value.path" aria-hidden="true"></span
-        >{{ item.value.path.split('/').at(-1) }}
+        <span v-if="item.value.children" class="code-tree-folder" aria-hidden="true"></span
+        ><span v-else class="code-tree-file" :data-title="item.value.path" aria-hidden="true"></span
+        ><span class="code-tree-label">{{ item.value.path.split('/').at(-1) }}</span>
       </TreeItem>
     </TreeRoot>
     <div class="code-tree-preview"><slot :name="selected.slot" /></div>
@@ -61,7 +75,7 @@ const selected = computed(() => {
   border: 1px solid var(--vp-c-divider);
   background-color: var(--vp-c-bg);
   border-radius: 8px;
-  --indent-size: 1.2em;
+  --indent-size: 1.25em;
 }
 
 .code-tree-files {
@@ -76,12 +90,12 @@ const selected = computed(() => {
 .code-tree-entry {
   align-items: center;
   margin: 0;
+  margin-inline-start: calc(var(--indent-level) * var(--indent-size));
   padding: 0.3em 0.6em;
-  position: relative;
-  white-space: nowrap;
-  overflow: hidden;
-  word-break: break-all;
-  text-overflow: ellipsis;
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr;
+  gap: 0.32em;
   cursor: pointer;
   transition: background-color 0.2s;
   border-radius: 0.3rem;
@@ -100,6 +114,13 @@ const selected = computed(() => {
     outline: 2px solid var(--vp-c-brand-1);
     outline-offset: -2px;
   }
+
+  .code-tree-label {
+    white-space: nowrap;
+    overflow: hidden;
+    word-break: break-all;
+    text-overflow: ellipsis;
+  }
 }
 
 .code-tree-folder::before,
@@ -110,8 +131,7 @@ const selected = computed(() => {
   width: 1rem;
   height: 1rem;
   font-size: 1rem;
-  margin-inline-end: 0.35rem;
-  vertical-align: -3px;
+  vertical-align: -0.18em;
   background: var(--icon, var(--default-icon)) center / contain no-repeat;
 }
 
@@ -144,17 +164,20 @@ const selected = computed(() => {
     padding: 0.7rem 1rem;
     font-weight: bold;
     border-bottom: 1px solid var(--vp-c-divider);
-    overflow-wrap: anywhere;
-    &::before {
-      margin-inline-end: 0.4em;
-    }
+    display: grid;
+    align-items: center;
+    grid-template-columns: auto 1fr;
+    gap: 0.4em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
   }
   :deep(.code-block.code-block) {
     margin: 0 !important;
     border-radius: 0 !important;
     pre.shiki {
       padding: 1rem 0;
-      code{
+      code {
         padding: 0 1rem;
       }
     }
