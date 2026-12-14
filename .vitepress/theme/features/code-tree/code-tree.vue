@@ -6,9 +6,14 @@ interface Entry {
   path: string
   children?: Entry[]
   slot?: string
+  icon?: string
 }
 const props = defineProps<{ items: Entry[]; initial: string }>()
 const current = ref(props.initial)
+
+const dataTitle = (item: Entry) => {
+  return item.path + (item.icon ? ` ~${item.icon}~` : '')
+}
 
 const allFolders = computed(() => {
   const folders: string[] = []
@@ -56,7 +61,7 @@ const selected = computed(() => {
         @select.prevent="item.value.slot && (current = item.value.path)"
       >
         <span v-if="item.value.children" class="code-tree-folder" aria-hidden="true"></span
-        ><span v-else class="code-tree-file" :data-title="item.value.path" aria-hidden="true"></span
+        ><span v-else class="code-tree-file" :data-title="dataTitle(item.value)" aria-hidden="true"></span
         ><span class="code-tree-label">{{ item.value.path.split('/').at(-1) }}</span>
       </TreeItem>
     </TreeRoot>
