@@ -30,6 +30,8 @@
   "devDependencies": {
     "@babel/core": "^8.1.7",
     "@babel/preset-env": "^8.1.5",
+    "@iconify-json/material-icon-theme": "^1.2.78",
+    "@iconify-json/vscode-icons": "^1.2.105",
     "@nolebase/vitepress-plugin-highlight-targeted-heading": "^2.21.1",
     "@octokit/rest": "^22.0.1",
     "@rolldown/pluginutils": "^1.1.2",

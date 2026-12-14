@@ -200,3 +200,10 @@ h6 {
     --vp-z-index-sidebar: 250;
   }
 }
+
+// 代码块和代码组的图标
+.vp-code-block-title [data-title]::before,
+.vp-code-group [data-title]::before {
+  width: 1rem !important;
+  height: 1rem !important;
+}

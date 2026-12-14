@@ -6,6 +6,7 @@ interface TreeEntry {
   path: string
   children?: TreeEntry[]
   slot?: string
+  icon?: string
 }
 
 export default function codeTree(md: MarkdownIt) {
@@ -26,7 +27,8 @@ export default function codeTree(md: MarkdownIt) {
         const token = tokens[i]
         const title = token.info.match(/\s*\[([^\]]+)\]\s*$/)
         if (token.type !== 'fence' || !title) fail('每个代码块都需要 [文件路径]')
-        const path = title![1].trim()
+        const path = title![1].replace(/~.+?~/g, '').trim()
+        const icon = title![1].match(/~(.+?)~/)?.[1].trim()
         const parts = path.split('/')
         if (parts.some((part) => !part || part === '.' || part === '..')) fail('需要相对文件路径')
         token.info = token.info
@@ -45,8 +47,8 @@ export default function codeTree(md: MarkdownIt) {
           if (index === parts.length - 1) {
             if (entry) fail('路径冲突：' + key)
             const slot = 'file' + i
-            entries.push({ path: key, slot })
-            token.meta = { ...token.meta, codeTree: { slot, path } }
+            entries.push({ path: key, slot, icon })
+            token.meta = { ...token.meta, codeTree: { slot, path, icon } }
           } else {
             if (!entry) {
               entry = { path: key, children: [] }
@@ -65,15 +67,15 @@ export default function codeTree(md: MarkdownIt) {
   const escape = md.utils.escapeHtml
   md.renderer.rules['container_code-tree_open'] = (tokens, i) => {
     const { tree, selected } = tokens[i].meta
-    return `<CodeTree :items="${escape(JSON.stringify(tree))}" initial="${escape(selected)}">\n`
+    return /* html */ `<CodeTree :items="${escape(JSON.stringify(tree))}" initial="${escape(selected)}">\n`
   }
-  md.renderer.rules['container_code-tree_close'] = () => '</CodeTree>\n'
+  md.renderer.rules['container_code-tree_close'] = () => /* html */ `</CodeTree>\n`
   const fence = md.renderer.rules.fence!
   md.renderer.rules.fence = (...args) => {
     const file = args[0][args[1]].meta?.codeTree
     const html = fence(...args)
     if (!file) return html
     const path = escape(file.path)
-    return `<template #${file.slot}><div class="code-tree-title" data-title="${path}" v-pre>${path}</div>${html}</template>\n`
+    return /* html */ `<template #${file.slot}><div class="code-tree-title" data-title="${path}${file.icon ? ` ~${file.icon}~` : ''}" v-pre>${path}</div>${html}</template>\n`
   }
 }

@@ -13,7 +13,7 @@ import mdMath from './node/markdown/math-plugin.ts'
 import mdAutoSpacing from './node/markdown/spacing-plugin.ts'
 import gdb from './node/markdown/shiki/gdb.tmLanguage.json' with { type: 'json' }
 import wkt from './node/markdown/shiki/wkt.tmLanguage.json' with { type: 'json' }
-import iconHeader from './node/site/icon-header.ts'
+import iconHeader from './node/site/favicon-header.ts'
 import nav from './node/site/nav.ts'
 import sidebar from './node/site/sidebar.ts'
 import getContributorPlugin from './node/vite/add-contributors.ts'
@@ -31,6 +31,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { DefaultTheme, UserConfig } from 'vitepress'
 import { groupIconMdPlugin, groupIconVitePlugin } from 'vitepress-plugin-group-icons'
+import materialCodeIcons from './node/site/code-icons.ts'
 
 const alias = Object.entries(tsconfigApp.compilerOptions.paths).map(([key, value]) => ({
   find: key.replace(/\/\*$/, ''),
@@ -144,7 +145,7 @@ export default {
     assetsInclude: ['**/*.ggb', '**/*.geojson'],
     build: { chunkSizeWarningLimit: 8192 },
     plugins: [
-      groupIconVitePlugin(),
+      groupIconVitePlugin({ customIcon: materialCodeIcons }),
       paletteCSS(),
       mapShortUrl(),
       ...(process.env.NODE_ENV === 'production' && !process.env.DISABLE_CONTRIBUTORS
