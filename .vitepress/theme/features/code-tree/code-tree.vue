@@ -85,6 +85,7 @@ const selected = computed(() => {
   margin: 0 !important;
   padding: 0.5em;
   border-inline-end: 1px solid var(--vp-c-divider);
+  user-select: none;
 }
 
 .code-tree-entry {
@@ -177,6 +178,7 @@ const selected = computed(() => {
     border-radius: 0 !important;
     pre.shiki {
       padding: 1rem 0;
+      height: 100%;
       code {
         padding: 0 1rem;
       }
