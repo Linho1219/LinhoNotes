@@ -59,6 +59,12 @@ importers:
       '@babel/preset-env':
         specifier: ^8.1.5
         version: 8.1.5(@babel/core@8.1.7)
+      '@iconify-json/material-icon-theme':
+        specifier: ^1.2.78
+        version: 1.2.78
+      '@iconify-json/vscode-icons':
+        specifier: ^1.2.105
+        version: 1.2.105
       '@nolebase/vitepress-plugin-highlight-targeted-heading':
         specifier: ^2.21.1
         version: 2.21.1(supports-color@8.1.1)(vitepress@2.0.0-alpha.21(@types/node@26.6.12)(less@4.9.1(supports-color@8.1.1))(postcss@8.5.35)(sass-embedded@1.109.0)(sass@1.109.0)(typescript@6.0.3)(yaml@2.9.1))
@@ -696,6 +702,9 @@ packages:
 
   '@iconify-json/logos@1.2.21':
     resolution: {integrity: sha512-iGTg0qaVfEvrmz7Cml9zDlv8S5wSOjn9Jg4MoTml9o/GKpMDbeF/tgtbPfR7/0UhzMnBfmmiKeyG6hlR3KpaaA==}
+
+  '@iconify-json/material-icon-theme@1.2.78':
+    resolution: {integrity: sha512-ToIcUF6SAcmsZu6KYAWuu29qlJrV3WQF1qHJLxMI8ibXx6x34lNyD/s0D8wmnKiCgc/P1U5t3oVa0zJOdLQ2RQ==}
 
   '@iconify-json/simple-icons@1.2.106':
     resolution: {integrity: sha512-vN9TaRtJC/tF+reZQplrgRjHn3M88End8R0+vX6Oe+eY9j+MkM+PZoLKOe/F3azT3F4mMeYZUCcMzIC66uSrSA==}
@@ -3454,6 +3463,10 @@ snapshots:
       vue: 3.5.47(typescript@6.0.3)
 
   '@iconify-json/logos@1.2.21':
+    dependencies:
+      '@iconify/types': 2.0.0
+
+  '@iconify-json/material-icon-theme@1.2.78':
     dependencies:
       '@iconify/types': 2.0.0
 
