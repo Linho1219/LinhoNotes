@@ -27,7 +27,7 @@ h6 {
 }
 
 // 修复公式纵向滚动条
-.katex-display {
+.katex-display.katex-display {
   overflow-x: auto;
   overflow-y: hidden;
 }
@@ -35,7 +35,7 @@ h6 {
   overflow: visible;
   font-size: 1.12em;
   .katex-display & {
-    font-size: 1.21em;
+    font-size: 1.18em;
   }
 }
 

@@ -8,7 +8,7 @@ import { DefaultTheme } from 'vitepress'
 /** 侧边栏配置 */
 export const sidebarConfig: SidebarConfig = {
   ignProjects: ['.github', '.git', '.vitepress', 'node_modules', 'patches', 'public'],
-  ignDirs: ['images'],
+  ignDirs: ['images', 'snippets'],
   ignFiles: ['index.md'],
   maxDepth: 2,
 }

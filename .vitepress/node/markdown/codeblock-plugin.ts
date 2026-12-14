@@ -1,29 +1,10 @@
-import prettier from '@prettier/sync'
-import { execSync } from 'child_process'
 import JSON5 from 'json5'
 import type MarkdownIt from 'markdown-it'
 import path from 'node:path'
-import { encodeHtmlAttr } from './utils'
-
-const prettierTable: Record<string, string> = {
-  ts: 'typescript',
-  typescript: 'typescript',
-  js: 'babel',
-  javascript: 'babel',
-  css: 'css',
-  scss: 'scss',
-  less: 'less',
-  json: 'json',
-  json5: 'json5',
-  jsonc: 'jsonc',
-  markdown: 'markdown',
-  md: 'markdown',
-  html: 'html',
-  vue: 'vue',
-  angular: 'angular',
-  yaml: 'yaml',
-}
-const clangs = ['c', 'c++', 'cpp', 'cxx']
+import { encodeHtmlAttr } from './utils.ts'
+import base64 from 'base-64'
+import utf8 from 'utf8'
+import site from '#shared/site.json' with { type: 'json' }
 
 interface FileWidgetDescriptor {
   kind: string
@@ -45,20 +26,27 @@ export default function mdPlot(md: MarkdownIt): void {
   md.renderer.rules.fence = (tokens, idx, options, env, self) => {
     const token = tokens[idx]
     const language = token.info.trim()
-    if (language.startsWith('mermaid'))
+    if (language.match(/^mermaid\b/))
       return /* html */ `<ClientOnly><Mermaid id="mermaid-${idx}" code="${encodeHtmlAttr(
         token.content,
       )}" /></ClientOnly>`
-    if (language.startsWith('graph')) {
+    if (language.match(/^(?:markmap|mindmap)\b/))
+      return /* html */ `<ClientOnly><Markmap id="markmap-${idx}" code="${encodeHtmlAttr(
+        token.content,
+      )}" /></ClientOnly>`
+    if (language.match(/^(?:function-plot|fp|graph)\b/)) {
       try {
-        JSON5.parse(token.content)
+        const parsed = JSON5.parse(token.content)
+        const minified = JSON5.stringify(parsed)
+        const shareQuery = base64.encode(utf8.encode(minified)).replace(/=+$/g, '')
+        const shareLink = site.externalGraphBase + shareQuery
+        return /* html */ `<ClientOnly><Plot id="funcion-${idx}" json5="${encodeHtmlAttr(
+          minified,
+        )}" externalLink="${encodeHtmlAttr(shareLink)}" /></ClientOnly>`
       } catch (e) {
         if (process.env.NODE_ENV === 'production') throw e
         else console.error('\nGraph parse error:\n  ' + String(e))
       }
-      return /* html */ `<ClientOnly><Plot id="funcion-${idx}" code="${encodeHtmlAttr(
-        token.content,
-      )}" /></ClientOnly>`
     }
     const src = token.meta?.src as string | undefined
     const widget = src && fileWidgets.get(path.extname(src).toLowerCase())
@@ -79,30 +67,6 @@ export default function mdPlot(md: MarkdownIt): void {
     }
 
     const info = tokens[idx].info
-
-    // 代码格式化
-    if (!/:escape-format\b/.test(info)) {
-      if (prettierTable[language]) {
-        try {
-          token.content = prettier.format(token.content, {
-            parser: prettierTable[language],
-            printWidth: 76,
-          })
-        } catch (err) {
-          if (process.env.NODE_ENV !== 'production') console.warn('\nIllegal code:' + String(err))
-        }
-      } else if (clangs.includes(language.toLowerCase())) {
-        try {
-          const formatted = execSync(
-            `clang-format -style="{BasedOnStyle: llvm, IndentWidth: 4, ColumnLimit: 75}"`,
-            { input: token.content, encoding: 'utf-8' },
-          )
-          token.content = formatted
-        } catch (err) {
-          if (process.env.NODE_ENV !== 'production') console.warn('\nIllegal code' + String(err))
-        }
-      }
-    }
 
     const extraClasses: string[] = ['code-block']
     if (/:wrap\b/.test(info)) extraClasses.push('code-block-wrap')

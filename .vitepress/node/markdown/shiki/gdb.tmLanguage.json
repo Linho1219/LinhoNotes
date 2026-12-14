@@ -1,0 +1,30 @@
+{
+  "name": "gdb",
+  "scopeName": "source.gdb",
+  "repository": {},
+  "patterns": [
+    {
+      "match": "^\\s*(?:\\(gdb\\)\\s*)?(break|b|tbreak|watch|delete|disable|enable|run|r|start|continue|c|step|s|stepi|si|next|n|nexti|ni|finish|until|print|p|printf|display|x|disassemble|disas|backtrace|bt|frame|up|down|info|i|list|l|set|show|file|target|thread|help|quit|q)\\b(?:/([0-9]*[a-zA-Z]+))?",
+      "captures": {
+        "1": { "name": "keyword.control.gdb" },
+        "2": { "name": "entity.name.type.gdb" }
+      }
+    },
+    {
+      "name": "comment.line.number-sign.gdb",
+      "match": "^\\s*#.*$"
+    },
+    {
+      "name": "string.quoted.double.gdb",
+      "match": "\"(?:\\\\.|[^\"\\\\])*\""
+    },
+    {
+      "name": "variable.language.gdb",
+      "match": "\\$\\$?(?:[a-zA-Z_]\\w*|\\d+)?"
+    },
+    {
+      "name": "constant.numeric.gdb",
+      "match": "\\b(?:0[xX][0-9a-fA-F]+|0[bB][01]+|\\d+)\\b"
+    }
+  ]
+}

@@ -1,25 +1,29 @@
-import site from '#shared/site.json'
-import { miscI18n, searchI18n, themeI18n } from './node/i18n'
-import mdPlot from './node/markdown/codeblock-plugin'
-import { createContainer } from './node/markdown/custom-container-plugin'
-import mdLinkClass from './node/markdown/custom-link-classname-plugin'
-import mdWrapper from './node/markdown/custom-wrapper-plugin'
-import mdFootNotePlus from './node/markdown/footnote-plugin'
-import mdGfmAlertPlugin from './node/markdown/gfm-alert-plugin'
-import mdImageViewer from './node/markdown/image-plugin'
-import mdMath from './node/markdown/math-plugin'
-import mdAutoSpacing from './node/markdown/spacing-plugin'
-import iconHeader from './node/site/icon-header'
-import nav from './node/site/nav'
-import sidebar from './node/site/sidebar'
-import getContributorPlugin from './node/vite/add-contributors'
+import codeTree from './node/markdown/code-tree.ts'
+import site from '#shared/site.json' with { type: 'json' }
+import { miscI18n, searchI18n, themeI18n } from './node/i18n.ts'
+import mdPlot from './node/markdown/codeblock-plugin.ts'
+import { createContainer } from './node/markdown/custom-container-plugin.ts'
+import mdLinkClass from './node/markdown/custom-link-classname-plugin.ts'
+import mdWrapper from './node/markdown/custom-wrapper-plugin.ts'
+import mdFootNotePlus from './node/markdown/footnote-plugin.ts'
+import mdCodeFenceProcessHook from './node/markdown/codeblock-process.ts'
+import mdGfmAlertPlugin from './node/markdown/gfm-alert-plugin.ts'
+import mdImageViewer from './node/markdown/image-plugin.ts'
+import mdMath from './node/markdown/math-plugin.ts'
+import mdAutoSpacing from './node/markdown/spacing-plugin.ts'
+import gdb from './node/markdown/shiki/gdb.tmLanguage.json' with { type: 'json' }
+import wkt from './node/markdown/shiki/wkt.tmLanguage.json' with { type: 'json' }
+import iconHeader from './node/site/icon-header.ts'
+import nav from './node/site/nav.ts'
+import sidebar from './node/site/sidebar.ts'
+import getContributorPlugin from './node/vite/add-contributors.ts'
 import mapShortUrl, {
   collectShortUrlPageData,
   generateShortUrlRedirects,
-} from './node/vite/map-short-url'
-import paletteCSS from './node/vite/palette-virtual-css'
-import genreateSitemap from './node/vite/sitemap'
-import tsconfigApp from './tsconfig.app.json'
+} from './node/vite/map-short-url.ts'
+import paletteCSS from './node/vite/palette-virtual-css.ts'
+import genreateSitemap from './node/vite/sitemap.ts'
+import tsconfigApp from './tsconfig.app.json' with { type: 'json' }
 import mdSub from 'markdown-it-sub'
 import mdSup from 'markdown-it-sup'
 import mdCheckbox from 'markdown-it-task-lists'
@@ -47,6 +51,8 @@ export default {
         content: 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0',
       },
     ],
+    ['meta', { name: 'darkreader-lock' }],
+    ['meta', { name: 'color-scheme', content: 'dark light' }],
     ...iconHeader,
   ],
   themeConfig: {
@@ -86,7 +92,9 @@ export default {
     ...themeI18n,
   },
   markdown: {
-    languageAlias: { graph: 'json5' },
+    languages: [gdb, wkt],
+    languageAlias: { bas: 'vb' },
+    preConfig: mdCodeFenceProcessHook,
     config: (md) => {
       md.use(groupIconMdPlugin)
         .use(mdFootNotePlus)
@@ -101,6 +109,7 @@ export default {
         .use(...createContainer('example', '例', { numbered: true, themeAlias: ['note'] }, md))
         .use(mdGfmAlertPlugin)
         .use(mdPlot)
+        .use(codeTree)
         .use(mdAutoSpacing)
     },
   },

@@ -1,5 +1,5 @@
 {
-  "extends": "@tsconfig/node22/tsconfig.json",
+  "extends": "@tsconfig/node26/tsconfig.json",
   "include": ["config.mts", "node/**/*", "node/modules.d.ts"],
   "compilerOptions": {
     "noEmit": true,
@@ -8,6 +8,7 @@
     "types": ["node"],
     "paths": { "#shared/*": ["./shared/*"] },
     "forceConsistentCasingInFileNames": true,
-    "esModuleInterop": true
+    "esModuleInterop": true,
+    "allowImportingTsExtensions": true
   }
 }

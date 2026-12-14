@@ -1,3 +1,5 @@
 {
-  bottomed: ['测量学', '误差理论与测量平差'],
+  pinned: ['测量学', '误差理论与测量平差'],
+  bottomed: ['CAD制图', '计算机图形学'],
+  collapseAllByDefault: true,
 }

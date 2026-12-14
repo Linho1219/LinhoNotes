@@ -1,0 +1,15 @@
+{
+  "name": "wkt",
+  "scopeName": "source.wkt",
+  "repository": {},
+  "patterns": [
+    {
+      "name": "entity.name.type.wkt",
+      "match": "(?i)\\b(?:POINT|LINESTRING|POLYGON|MULTIPOINT|MULTILINESTRING|MULTIPOLYGON|GEOMETRYCOLLECTION|TRIANGLE|TIN|POLYHEDRALSURFACE|EMPTY|ZM|Z|M)\\b"
+    },
+    {
+      "name": "constant.numeric.wkt",
+      "match": "(?<![\\w.])[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?(?![\\w.])"
+    }
+  ]
+}
