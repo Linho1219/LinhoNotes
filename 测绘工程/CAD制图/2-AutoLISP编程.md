@@ -4,6 +4,32 @@
 > 
 > 整理中，本页含未经人类审编的 LLM 生成初稿。
 
+## AutoLISP 介绍与 Visual LISP 开发环境
+
+在 AutoCAD 中执行命令 `VLIDE`，即可启动 AutoCAD 内置的 Visual LISP 开发环境。点击左上角新建文件（<kbd>Ctrl</kbd> <kbd>N</kbd>），即可打开编辑窗口。
+
+![](./images/vlide.png)
+
+在编辑区输入以下内容：
+
+```lisp
+(defun c:test()
+  (princ "Hello world!")
+  (princ)
+)
+```
+
+然后点击工具栏中的「加载活动编辑窗口」按钮 $\boxed{\color{cyan}{^\square}\color{red}{\downarrow}}$，回到 AutoCAD 主窗口中执行命令 `TEST`，即可看到输出 `Hello world!`：
+
+```
+命令: TEST
+Hello world!
+```
+
+这就运行了第一个 AutoLISP 程序。
+
+工具栏中的「加载选定代码」按钮 $\boxed{\color{cyan}{^{()}}\color{red}{\downarrow}}$ 可以只加载选定的部分（蓝色底色）。
+
 ## 表达式与函数
 
 在 AutoCAD 命令行中输入 `(+ 2 3)`，回车，输出 `5`。以左括号开头时，AutoCAD 会把输入看作 AutoLISP 表达式。以下代码中，分号到行末为注释，逐行试算时只输入分号左侧的内容。
