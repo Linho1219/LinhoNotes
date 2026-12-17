@@ -9,11 +9,11 @@
   >
     <div v-for="person in contributorList" class="contributor">
       <img :src="person.avatar" class="avatar" />
-      <span class="nickname">{{ person.nickname }}</span>
-      <span class="username">{{ person.username }}</span>
+      <span class="name">{{ person.name }}</span>
+      <span class="login">{{ person.login }}</span>
       <a
         class="github-link vpi-social-github"
-        :href="`https://github.com/${person.username}/`"
+        :href="`https://github.com/${person.login}/`"
         aria-label="github"
         target="_blank"
       ></a>
@@ -34,8 +34,8 @@ import { useData } from 'vitepress'
 import { ref, watchEffect } from 'vue'
 
 type Contributor = {
-  username: string
-  nickname: string
+  login: string
+  name: string
   avatar: string
 }
 
@@ -49,21 +49,16 @@ watchEffect(() => {
     displayEnabled.value = false
     return
   }
-  contributorList.value = frontmatter.value.contributorList
-    .split(';')
-    .map((raw) => raw.split(','))
-    .map(([nickname, username]) => ({
-      nickname,
-      username,
-      avatar: `/avatars/${username}.png`,
-    }))
+  contributorList.value = (
+    JSON.parse(frontmatter.value.contributorList) as { name: string; login: string }[]
+  ).map(({ name, login }) => ({ name, login, avatar: `/avatars/${login}.png` }))
 })
 watchEffect(() => {
   link.value = createShareUrl(site.baseUrl, page.value.filePath)
 })
 </script>
 
-<style>
+<style lang="scss" scoped>
 #contributor-title {
   font-size: 20px;
   font-weight: bold;
@@ -91,60 +86,58 @@ watchEffect(() => {
   line-height: 20px;
   flex-grow: 1;
   flex-basis: 200px;
-}
 
-@media (min-width: 640px) {
-  .contributor {
+  @media (min-width: 640px) {
     max-width: calc(50% - 8px);
+    #contributors.row-2 & {
+      min-width: calc(50% - 8px);
+    }
   }
-  #contributors.row-2 .contributor {
-    min-width: calc(50% - 8px);
-  }
-}
 
-@media (max-width: 640px) {
-  .contributor {
+  @media (max-width: 640px) {
     flex-basis: 100% !important;
   }
+
+  .avatar {
+    position: absolute;
+    margin-right: 10px;
+    border-radius: 50%;
+    top: 15px;
+    left: 15px;
+    height: 40px;
+  }
+
+  .name {
+    font-weight: bold;
+    display: block;
+  }
+
+  .login {
+    color: var(--vp-c-text-2);
+    font-size: 14px;
+  }
+
+  .github-link {
+    display: block;
+    position: absolute;
+    right: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    --icon: url('https://api.iconify.design/simple-icons/github.svg');
+    color: var(--vp-c-text-3);
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: var(--vp-c-text-2);
+    }
+    &:active {
+      opacity: 0.5;
+    }
+  }
 }
 
-.contributor .avatar {
-  position: absolute;
-  margin-right: 10px;
-  border-radius: 50%;
-  top: 15px;
-  left: 15px;
-  height: 40px;
-}
-
-.contributor .nickname {
-  font-weight: bold;
-  display: block;
-}
-
-.contributor .username {
-  color: var(--vp-c-text-2);
-  font-size: 14px;
-}
-
-.contributor .github-link {
-  display: block;
-  position: absolute;
-  right: 17px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 20px;
-  height: 20px;
-  --icon: url('https://api.iconify.design/simple-icons/github.svg');
-  color: var(--vp-c-text-3);
-  transition: background 0.2s;
-}
-.contributor .github-link:hover {
-  background-color: var(--vp-c-text-2);
-}
-.contributor .github-link:active {
-  opacity: 0.5;
-}
 .VPDocSource {
   font-weight: bold;
 }

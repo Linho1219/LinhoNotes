@@ -150,7 +150,7 @@ export default {
       paletteCSS(),
       mapShortUrl(),
       ...(process.env.NODE_ENV === 'production' && !process.env.DISABLE_CONTRIBUTORS
-        ? [await getContributorPlugin()]
+        ? [getContributorPlugin()]
         : []),
     ],
     ssr: {
