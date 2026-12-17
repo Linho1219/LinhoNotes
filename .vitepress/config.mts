@@ -11,6 +11,7 @@ import mdGfmAlertPlugin from './node/markdown/gfm-alert-plugin.ts'
 import mdImageViewer from './node/markdown/image-plugin.ts'
 import mdMath from './node/markdown/math-plugin.ts'
 import mdAutoSpacing from './node/markdown/spacing-plugin.ts'
+import autolisp from './node/markdown/shiki/autolisp.tmLanguage.json' with { type: 'json' }
 import gdb from './node/markdown/shiki/gdb.tmLanguage.json' with { type: 'json' }
 import wkt from './node/markdown/shiki/wkt.tmLanguage.json' with { type: 'json' }
 import iconHeader from './node/site/favicon-header.ts'
@@ -93,7 +94,7 @@ export default {
     ...themeI18n,
   },
   markdown: {
-    languages: [gdb, wkt],
+    languages: [autolisp, gdb, wkt],
     languageAlias: { bas: 'vb' },
     preConfig: mdCodeFenceProcessHook,
     config: (md) => {
