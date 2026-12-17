@@ -99,8 +99,7 @@ a {
 .dark ::selection {
   background-color: #fff3;
 }
-
-.dark .vp-doc img:not([alt*='&keep-color'])::selection {
+.dark .vp-doc img[data-image-filterable='true']::selection {
   background-color: #0000003a;
 }
 

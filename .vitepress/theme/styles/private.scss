@@ -5,13 +5,15 @@
 }
 
 // 图片颜色反转
-.dark .vp-doc img:not([alt*='&keep-color']) {
+// see also: image-plugin.ts
+.dark .vp-doc img[data-image-filterable='true'] {
   filter: var(--image-invert-filter);
 }
 
 // 图片大小标记
+// see also: image-plugin.ts
 @mixin image-size($size, $max-height) {
-  img[alt*='&#{$size}'] {
+  img[data-image-size='#{$size}'] {
     max-height: $max-height;
     width: auto;
   }
@@ -29,7 +31,7 @@
   cursor: zoom-in;
 }
 
-.vp-doc p > img[data-image-viewer][data-image-type='block'] {
+.vp-doc p > img[data-image-type='block'] {
   margin-left: auto;
   margin-right: auto;
 }

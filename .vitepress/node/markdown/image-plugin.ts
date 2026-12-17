@@ -1,5 +1,9 @@
 import type MarkdownIt from 'markdown-it'
 
+// see also: private.scss
+const imageSizeKeywords = ['huge', 'large', 'medium', 'small', 'smaller', 'tiny'] as const
+const imageSizePattern = new RegExp(`&(${imageSizeKeywords.join('|')})\\b`)
+
 export default function mdImageViewer(md: MarkdownIt) {
   const origImageRule = md.renderer.rules.image!
   const origHtmlBlockRule = md.renderer.rules.html_block!
@@ -10,19 +14,30 @@ export default function mdImageViewer(md: MarkdownIt) {
   }
 
   md.renderer.rules.image = (tokens, idx, options, env, slf) => {
-    if (tokens[idx].attrs)
-      tokens[idx].attrs.forEach(([attr, value]) => {
-        if (attr !== 'src') return
-        value = decodeURI(value)
-        if (value.match(/[A-Za-z]:\\/))
-          putErr(`Bad image URI: Use relative path instead\n  Src: ${value}`)
-        if (value.includes('\\'))
-          putErr(`Bad image URI: Please use "/" instead of "\\"\n  Src:${value}`)
-      })
-    tokens[idx].attrSet('data-image-viewer', 'image')
+    const token = tokens[idx]
+
+    for (const [attr, value] of token.attrs ?? []) {
+      if (attr !== 'src') continue
+      const src = decodeURI(value)
+      if (src.match(/[A-Za-z]:\\/))
+        putErr(`Bad image URI: Use relative path instead\n  Src: ${src}`)
+      if (src.includes('\\')) putErr(`Bad image URI: Please use "/" instead of "\\"\n  Src:${src}`)
+      break
+    }
+    token.attrSet('data-image-viewer', 'image')
+
+    const contentToken = token.children?.find((t) => t.type === 'text') ?? token
+    if (/&keep-color\b/.test(contentToken.content))
+      contentToken.content = contentToken.content.replace(/&keep-color\b/, '').trim()
+    else token.attrSet('data-image-filterable', 'true')
+    const sizeMatch = contentToken.content.match(imageSizePattern)
+    if (sizeMatch) {
+      token.attrSet('data-image-size', sizeMatch[1])
+      contentToken.content = contentToken.content.replace(imageSizePattern, '').trim()
+    }
 
     const isInline = tokens[idx - 1]?.type === 'text' || tokens[idx + 1]?.type === 'text'
-    tokens[idx].attrSet('data-image-type', isInline ? 'inline' : 'block')
+    token.attrSet('data-image-type', isInline ? 'inline' : 'block')
     return origImageRule(tokens, idx, options, env, slf)
   }
 

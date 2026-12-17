@@ -161,7 +161,7 @@ const openImage = (img: HTMLImageElement) => {
     alt: img.alt,
     initWidth,
     initHeight,
-    escapeFilter: img.alt.includes('&keep-color'),
+    escapeFilter: img.dataset.imageFilterable !== 'true',
   })
 }
 
