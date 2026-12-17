@@ -116,12 +116,18 @@ importers:
       blueimp-md5:
         specifier: ^2.19.0
         version: 2.19.0
+      canvaskit-wasm:
+        specifier: 0.42.0
+        version: 0.42.0
       clang-format:
         specifier: ^1.8.0
         version: 1.8.0
       dotenv:
         specifier: ^18.0.10
         version: 18.0.10
+      image-size:
+        specifier: 2.0.4
+        version: 2.0.4
       json5:
         specifier: ^2.2.3
         version: 2.2.3
@@ -158,6 +164,12 @@ importers:
       simple-git:
         specifier: ^4.3.0
         version: 4.3.0(supports-color@8.1.1)
+      thumbhash:
+        specifier: 0.1.1
+        version: 0.1.1
+      tinypool:
+        specifier: ^2.2.0
+        version: 2.2.0
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -1569,6 +1581,9 @@ packages:
     peerDependencies:
       vue: ^3.5.0
 
+  '@webgpu/types@0.1.21':
+    resolution: {integrity: sha512-pUrWq3V5PiSGFLeLxoGqReTZmiiXwY3jRkIG5sLLKjyqNxrwm/04b4nw7LSmGWJcKk59XOM/YRTUwOzo4MMlow==}
+
   alien-signals@3.2.1:
     resolution: {integrity: sha512-I8FjmltrfnDFoZedi5CG8DghVYNhzb/Ijluz7tCSJH0xpd0484Kowhbb1XDYOxfJpU1p5wnM2X54dA+IfGyD1g==}
 
@@ -1629,6 +1644,9 @@ packages:
 
   caniuse-lite@1.0.30001834:
     resolution: {integrity: sha512-m7Jffh8Vc/0K0JdR3aX6Z7iwvq1uzJpGUCTdaiQwBCv2XY7RTB1+m4n102UYldosdAgKCDoilszszKnFxIetPA==}
+
+  canvaskit-wasm@0.42.0:
+    resolution: {integrity: sha512-N3ikotmzYwDVAcpQKDMptBT2P5pIEWS9ywdmrQA2awwaMF9cxKEFuxZZHv9ay1Em9kDjxDsPtwUzDm1uNj136g==}
 
   ccount@2.0.1:
     resolution: {integrity: sha512-eyrF0jiFpY+3drT6383f1qhkbGsLSifNAjA61IUjZjmLCWjItY6LB9ft9YhoDgwfmclB2zhu51Lc7+95b8NRAg==}
@@ -1929,6 +1947,11 @@ packages:
   iconv-lite@0.6.3:
     resolution: {integrity: sha512-4fCk79wshMdzMp2rH06qWrJE4iolqLhCUH+OiuIgU++RB0+94NlDL81atO7GX55uUKueo0txHNtvEyI6D7WdMw==}
     engines: {node: '>=0.10.0'}
+
+  image-size@2.0.4:
+    resolution: {integrity: sha512-QRUkFFsRV/6fuESxb9Vkq+a0LkSrgKXuc2NEqfikiXxxN/G3tjWt5EVUlMaImRBZRZK/jRBEbYvpPYZL8t08Zw==}
+    engines: {node: '>=18'}
+    hasBin: true
 
   immutable@5.2.1:
     resolution: {integrity: sha512-CgXNM1BhKqpMjFHTyqQSk09OWqzHNJ/U4BdeBgXoBdR2DdgBdOSv131cO1/YMgzopqnka3B/i949UaMLEKUxOA==}
@@ -2693,6 +2716,9 @@ packages:
   tabbable@6.5.3:
     resolution: {integrity: sha512-j4SIctxVKG30ZFqT+NETm1f6NS5fiE6WGCXvwvwnUTKB1GptoRzY1oHbBroG2B7aAalbCOVwXZouUXqgbwnEAQ==}
 
+  thumbhash@0.1.1:
+    resolution: {integrity: sha512-kH5pKeIIBPQXAOni2AiY/Cu/NKdkFREdpH+TLdM0g6WA7RriCv0kPLgP731ady67MhTAqrVG/4mnEeibVuCJcg==}
+
   tinyexec@1.5.1:
     resolution: {integrity: sha512-ncVVchJeBcLMSNzA59tp8kx2Z6KYoQxMexzwWxBAA5NctPBN2iJxAlfRAgIGAnnTCevY3MPO0MA2aPE070LYfw==}
     engines: {node: '>=18'}
@@ -2700,6 +2726,10 @@ packages:
   tinyglobby@0.2.17:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
+
+  tinypool@2.2.0:
+    resolution: {integrity: sha512-jBrmx4lYmaC9k/mgPbylxs7kBUxHtD8256up+HjLaDFfXScKJQyil+SWXSvhAtT7XHo+yTVlpB81PGmHP8oLSQ==}
+    engines: {node: ^20.0.0 || >=22.0.0}
 
   tinyqueue@3.0.0:
     resolution: {integrity: sha512-gRa9gwYU3ECmQYv3lslts5hxuIa90veaEcxDYuu3QGOIAEM2mOZkVHp48ANJuu1CURtRdHKUBY5Lm1tHV+sD4g==}
@@ -4283,6 +4313,8 @@ snapshots:
     dependencies:
       vue: 3.5.47(typescript@6.0.3)
 
+  '@webgpu/types@0.1.21': {}
+
   alien-signals@3.2.1: {}
 
   aria-hidden@1.2.6:
@@ -4341,6 +4373,10 @@ snapshots:
   callsites@3.1.0: {}
 
   caniuse-lite@1.0.30001834: {}
+
+  canvaskit-wasm@0.42.0:
+    dependencies:
+      '@webgpu/types': 0.1.21
 
   ccount@2.0.1: {}
 
@@ -4616,6 +4652,8 @@ snapshots:
     dependencies:
       safer-buffer: 2.1.2
     optional: true
+
+  image-size@2.0.4: {}
 
   immutable@5.2.1: {}
 
@@ -5597,12 +5635,16 @@ snapshots:
 
   tabbable@6.5.3: {}
 
+  thumbhash@0.1.1: {}
+
   tinyexec@1.5.1: {}
 
   tinyglobby@0.2.17:
     dependencies:
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
+
+  tinypool@2.2.0: {}
 
   tinyqueue@3.0.0: {}
 

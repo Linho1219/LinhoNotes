@@ -1,4 +1,5 @@
 import type MarkdownIt from 'markdown-it'
+import { getImagePreview } from './image-preview.ts'
 
 // see also: private.scss
 const imageSizeKeywords = ['huge', 'large', 'medium', 'small', 'smaller', 'tiny'] as const
@@ -16,13 +17,12 @@ export default function mdImageViewer(md: MarkdownIt) {
   md.renderer.rules.image = (tokens, idx, options, env, slf) => {
     const token = tokens[idx]
 
-    for (const [attr, value] of token.attrs ?? []) {
-      if (attr !== 'src') continue
-      const src = decodeURI(value)
+    const source = token.attrGet('src')
+    if (source) {
+      const src = decodeURI(source)
       if (src.match(/[A-Za-z]:\\/))
         putErr(`Bad image URI: Use relative path instead\n  Src: ${src}`)
       if (src.includes('\\')) putErr(`Bad image URI: Please use "/" instead of "\\"\n  Src:${src}`)
-      break
     }
     token.attrSet('data-image-viewer', 'image')
 
@@ -38,7 +38,24 @@ export default function mdImageViewer(md: MarkdownIt) {
 
     const isInline = tokens[idx - 1]?.type === 'text' || tokens[idx + 1]?.type === 'text'
     token.attrSet('data-image-type', isInline ? 'inline' : 'block')
-    return origImageRule(tokens, idx, options, env, slf)
+    const preview = getImagePreview(token)
+    if (preview) {
+      const { width, height, hash } = preview
+      if (!token.attrGet('width') && !token.attrGet('height')) {
+        token.attrSet('width', String(width))
+        token.attrSet('height', String(height))
+        if (!hash) token.attrJoin('style', `aspect-ratio: ${width} / ${height};`)
+      }
+      if (sizeMatch)
+        token.attrJoin('style', `--image-width: ${width}px; --image-ratio: ${width} / ${height};`)
+      if (!token.attrGet('loading')) token.attrSet('loading', 'lazy')
+      token.attrSet('data-image-placeholder', hash ?? 'skeleton')
+    }
+    const image = origImageRule(tokens, idx, options, env, slf)
+    if (!preview) return image
+    return /* html */ `<span class="image-preview" data-image-type="${isInline ? 'inline' : 'block'}">${
+      image
+    }<span class="image-thumbnail" aria-hidden="true"></span></span>`
   }
 
   const htmlImgRule =

@@ -29,9 +29,16 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v6
         with:
+          node-version: 26
           cache: pnpm
       - name: Setup Pages
         uses: actions/configure-pages@v6
+      - name: Cache image thumbnails
+        uses: actions/cache@v6
+        with:
+          path: .vitepress/cache/thumbhash-v1.json
+          key: thumbhash-v1-${{ hashFiles('**/*.png', '**/*.jpg', '**/*.jpeg', '**/*.webp') }}
+          restore-keys: thumbhash-v1-
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Build with VitePress

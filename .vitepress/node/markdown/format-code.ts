@@ -2,7 +2,7 @@ import { getNativeBinary } from 'clang-format'
 import { exec, execFile } from 'node:child_process'
 import { availableParallelism } from 'node:os'
 import prettier from 'prettier'
-import { CodeFenceProcessHook } from './codeblock-process.ts'
+import type { TokenHook } from './token-hooks.ts'
 
 const prettierParsers = new Map([
   ['ts', 'typescript'],
@@ -65,23 +65,22 @@ function createClangFormatter() {
 
 const formatClang = createClangFormatter()
 
-export const codeFormatProcessHook: CodeFenceProcessHook = (token) => {
+export const formatCode: TokenHook = async (token) => {
+  if (token.meta?.src) return null
   const language = token.info.trim().toLowerCase()
   if (/:escape-format\b/.test(language)) return null
   const prettierParser = prettierParsers.get(language.match(/^[a-zA-Z]+\b/)?.[0] ?? language)
   const clangMatch = clangLanguages.test(language)
   if (!prettierParser && !clangMatch) return null
 
-  return (async () => {
-    try {
-      if (prettierParser)
-        token.content = await prettier.format(token.content, {
-          parser: prettierParser,
-          printWidth: 75,
-        })
-      else if (clangMatch) token.content = await formatClang(token.content)
-    } catch (error) {
-      if (process.env.NODE_ENV !== 'production') console.warn('\nIllegal code: ' + String(error))
-    }
-  })()
+  try {
+    if (prettierParser)
+      token.content = await prettier.format(token.content, {
+        parser: prettierParser,
+        printWidth: 75,
+      })
+    else if (clangMatch) token.content = await formatClang(token.content)
+  } catch (error) {
+    if (process.env.NODE_ENV !== 'production') console.warn('\nIllegal code: ' + String(error))
+  }
 }

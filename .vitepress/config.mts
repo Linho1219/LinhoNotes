@@ -6,11 +6,13 @@ import { createContainer } from './node/markdown/custom-container-plugin.ts'
 import mdLinkClass from './node/markdown/custom-link-classname-plugin.ts'
 import mdWrapper from './node/markdown/custom-wrapper-plugin.ts'
 import mdFootNotePlus from './node/markdown/footnote-plugin.ts'
-import mdCodeFenceProcessHook from './node/markdown/codeblock-process.ts'
+import { formatCode } from './node/markdown/format-code.ts'
 import mdGfmAlertPlugin from './node/markdown/gfm-alert-plugin.ts'
 import mdImageViewer from './node/markdown/image-plugin.ts'
+import { finishImagePreviews, prepareImagePreview } from './node/markdown/image-preview.ts'
 import mdMath from './node/markdown/math-plugin.ts'
 import mdAutoSpacing from './node/markdown/spacing-plugin.ts'
+import { createTokenHooks } from './node/markdown/token-hooks.ts'
 import autolisp from './node/markdown/shiki/autolisp.tmLanguage.json' with { type: 'json' }
 import gdb from './node/markdown/shiki/gdb.tmLanguage.json' with { type: 'json' }
 import wkt from './node/markdown/shiki/wkt.tmLanguage.json' with { type: 'json' }
@@ -96,7 +98,10 @@ export default {
   markdown: {
     languages: [autolisp, gdb, wkt],
     languageAlias: { bas: 'vb' },
-    preConfig: mdCodeFenceProcessHook,
+    preConfig: createTokenHooks({
+      fence: [formatCode],
+      image: [prepareImagePreview],
+    }),
     config: (md) => {
       md.use(groupIconMdPlugin)
         .use(mdFootNotePlus)
@@ -123,7 +128,11 @@ export default {
   sitemap: { hostname: baseUrl },
   transformPageData: collectShortUrlPageData,
   buildEnd: async (siteConfig) => {
-    await Promise.all([genreateSitemap(siteConfig), generateShortUrlRedirects(siteConfig)])
+    await Promise.all([
+      genreateSitemap(siteConfig),
+      generateShortUrlRedirects(siteConfig),
+      finishImagePreviews(),
+    ])
   },
   vue: {
     template: {
@@ -153,9 +162,7 @@ export default {
         ? [getContributorPlugin()]
         : []),
     ],
-    ssr: {
-      noExternal: ['@nolebase/vitepress-plugin-highlight-targeted-heading'],
-    },
+    ssr: { noExternal: ['@nolebase/vitepress-plugin-highlight-targeted-heading'] },
     resolve: {
       alias: [
         ...alias,

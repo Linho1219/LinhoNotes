@@ -10,3 +10,4 @@ desktop.ini
 config.mts.timestamp-*.mjs
 .temp
 *.tsbuildinfo
+.pnpm-store

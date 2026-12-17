@@ -6,7 +6,8 @@
 
 // 图片颜色反转
 // see also: image-plugin.ts
-.dark .vp-doc img[data-image-filterable='true'] {
+.dark .vp-doc img[data-image-filterable='true'],
+.dark .vp-doc img[data-image-filterable='true'] + .image-thumbnail {
   filter: var(--image-invert-filter);
 }
 
@@ -15,9 +16,10 @@
 @mixin image-size($size, $max-height) {
   img[data-image-size='#{$size}'] {
     max-height: $max-height;
-    width: auto;
+    width: min(var(--image-width), calc(var(--image-ratio) * #{$max-height}));
   }
 }
+
 .vp-doc {
   @include image-size(huge, 800px);
   @include image-size(large, 520px);
@@ -31,16 +33,60 @@
   cursor: zoom-in;
 }
 
-.vp-doc p > img[data-image-type='block'] {
+.vp-doc .image-preview {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1rem 0;
+
+  img {
+    position: relative;
+    z-index: 1;
+  }
+
+  img[data-image-type],
+  .image-thumbnail {
+    display: block;
+    margin: 0;
+  }
+}
+
+.vp-doc p > img[data-image-type='block'],
+.vp-doc p > .image-preview[data-image-type='block'] {
   margin-left: auto;
   margin-right: auto;
 }
 
-.vp-doc table img,
-.vp-doc img[data-image-type='inline'] {
+.vp-doc table :is(img, .image-preview),
+.vp-doc img[data-image-type='inline'],
+.vp-doc .image-preview[data-image-type='inline'],
+.vp-doc .image-preview[data-image-type='inline'] .image-thumbnail {
   display: inline-block;
   vertical-align: middle;
   margin: 0;
+}
+
+@media screen and (scripting: enabled) {
+  .vp-doc .image-preview > img[data-image-placeholder] + .image-thumbnail {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: 0.4rem;
+    background: var(--image-thumbnail) center / 100% 100% no-repeat;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: image-shimmer 2s cubic-bezier(0.2, 0, 0, 1) infinite;
+    }
+  }
+  .vp-doc .image-preview > img[data-image-placeholder='skeleton'] + .image-thumbnail {
+    background: var(--vp-c-default-soft);
+  }
+}
+
+@keyframes image-shimmer {
+  50% {
+    opacity: 0.5;
+  }
 }
 
 // 高亮内容设置

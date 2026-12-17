@@ -8,7 +8,7 @@
 </template>
 
 <script setup lang="ts">
-import { PaletteJSON } from '../utils/palette'
+import { PaletteJSON } from '@theme/features/palette'
 import MapStyleDark from './map-style-dark.json?url'
 import MapStyleLight from './map-style-light.json?url'
 import {

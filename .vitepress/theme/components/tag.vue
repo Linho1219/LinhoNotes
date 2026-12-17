@@ -3,7 +3,7 @@
 </template>
 
 <script setup lang="ts">
-import { PaletteJSON } from '@theme/features/utils/palette'
+import { PaletteJSON } from '@theme/features/palette'
 import { ref, useAttrs } from 'vue'
 
 const props = defineProps<{
