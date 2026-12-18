@@ -435,5 +435,3 @@ circle_box : dialog {
 ```
 
 `new_dialog` 用对话框名，`get_tile` 用控件的 `key`，返回字符串。按确定时先取值，再用 `done_dialog` 结束对话框。`start_dialog` 返回 1 后才进入绘图步骤。
-
-更多练习见 [AutoLISP 期末复习题](./3.2-AutoLISP期末复习题.md)。
