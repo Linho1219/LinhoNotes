@@ -116,10 +116,13 @@
       "include": "#literals"
     },
     {
-      "begin": "(')\\s*\\(",
+      "begin": "(')\\s*\\(|\\(\\s*(?i:(quote))(?=[\\s()\"';]|$)",
       "beginCaptures": {
         "1": {
           "name": "keyword.operator.quote.autolisp"
+        },
+        "2": {
+          "name": "keyword.control.autolisp"
         }
       },
       "end": "\\)",
