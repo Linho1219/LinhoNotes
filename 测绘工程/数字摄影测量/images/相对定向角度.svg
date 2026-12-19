@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="298" viewBox="0 0 752 298">
+  <title>右片主光轴的航向与旁向倾角</title>
+  <desc>左图中两摄影中心等高，右片主光轴向左下方倾斜。右图中从铅垂向下的方向出发，向两侧的倾角均小于直角。</desc>
+  <defs>
+    <marker id="axis" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 1 8 4 0 7 2 4Z" fill="#262c38"/>
+    </marker>
+    <marker id="ray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 7 3.5 0 7 2 3.5Z" fill="#1361a5"/>
+    </marker>
+  </defs>
+  <g fill="#262c38" text-anchor="middle" font-size="18" font-family="sans-serif">
+    <text x="188" y="24">航向</text>
+    <text x="564" y="24">旁向</text>
+  </g>
+  <path d="M376 10V288" stroke="#adb4be"/>
+  <g fill="#1361a5" fill-opacity=".09">
+    <path d="M278 87H163A115 115 0 0 0 278 202Z"/>
+    <path d="M431 87A133 133 0 0 0 697 87Z"/>
+  </g>
+  <g fill="none" stroke="#262c38" stroke-width="1.7" marker-end="url(#axis)">
+    <path d="M60 87H337"/>
+    <path d="M278 87V43"/>
+    <path d="M410 87H717"/>
+    <path d="M564 87V43"/>
+  </g>
+  <g fill="none" stroke="#636977" stroke-width="1.5" stroke-dasharray="6 5">
+    <path d="M278 87V252M564 87V252"/>
+  </g>
+  <g fill="none" stroke="#1361a5" stroke-width="2.6" marker-end="url(#ray)">
+    <path d="M60 87V180"/>
+    <path d="M278 87 148 184.5"/>
+    <path d="M564 87 451 234"/>
+    <path d="M564 87 677 234"/>
+  </g>
+  <path d="M60 180V250.5L148 184.5" stroke="#1361a5" stroke-width="2.6" fill="none"/>
+  <g fill="none" stroke="#1361a5" stroke-width="2">
+    <path d="M278 148A61 61 0 0 1 229.3 123.8"/>
+    <path d="M522.6 140.9A68 68 0 0 0 605.4 140.9"/>
+  </g>
+  <g fill="#262c38">
+    <circle cx="60" cy="250.5" r="4"/>
+    <circle cx="60" cy="87" r="4"/>
+    <circle cx="278" cy="87" r="4"/>
+    <circle cx="564" cy="87" r="4"/>
+  </g>
+  <g fill="#262c38" font-size="21" font-style="italic" font-family="Times New Roman,serif">
+    <text x="36" y="263">A</text>
+    <text x="47" y="72">S₁</text>
+    <text x="246" y="73">S₂</text>
+    <text x="342" y="94">X</text>
+    <text x="289" y="56">Z</text>
+    <text x="532" y="73">S₂</text>
+    <text x="722" y="94">Y</text>
+    <text x="575" y="56">Z</text>
+  </g>
+  <g fill="#1361a5" text-anchor="middle" font-size="22" font-family="Times New Roman,serif">
+    <text x="235" y="166">φ</text>
+    <text x="531" y="179">−ω</text>
+    <text x="597" y="179">+ω</text>
+    <text x="188" y="282">−π/2 &lt; φ &lt; 0</text>
+    <text x="564" y="282">−π/2 &lt; ω &lt; π/2</text>
+  </g>
+</svg>

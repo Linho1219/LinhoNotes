@@ -1,6 +1,6 @@
 # 现代工程测量
 
-<tag blue>搬运</tag>
+<tag blue>搬运整理</tag>
 
 ## 课程概况
 
