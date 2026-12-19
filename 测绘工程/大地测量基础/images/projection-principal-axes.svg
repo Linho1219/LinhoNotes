@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="334" viewBox="0 0 624 334">
+  <title>微分圆沿两个主方向伸缩后成为变形椭圆</title>
+  <desc>以长轴为方向角的起始方向。沿纵轴的长度比为根号三，沿横轴为根号三的倒数，六十度的方向角投影后为三十度。</desc>
+  <defs>
+    <marker id="axis" viewBox="0 0 10 8" refX="9" refY="4" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" orient="auto">
+      <path d="M0 0 10 4 0 8 2 4Z" fill="#343941"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#343941" stroke-width="1.5" marker-end="url(#axis)">
+    <path d="M130 298V12"/>
+    <path d="M18 159H242"/>
+    <path d="M451 298V12"/>
+    <path d="M339 159H563"/>
+    <path d="M275 159H323" stroke-width="2"/>
+  </g>
+  <g fill="none" stroke-width="2">
+    <circle cx="130" cy="159" r="72" stroke="#12639c"/>
+    <ellipse cx="451" cy="159" rx="41.569" ry="124.708" stroke="#9f2764"/>
+    <path d="M130 125A34 34 0 0 1 159.445 142" stroke="#12639c"/>
+    <path d="M451 115A44 44 0 0 1 473 120.895" stroke="#9f2764"/>
+    <path d="M130 159 192.354 123" stroke="#12639c"/>
+    <path d="M451 159 487 96.646" stroke="#9f2764"/>
+  </g>
+  <g font-family="Cambria, Times New Roman, serif" font-size="23" font-style="italic" fill="#202632">
+    <text x="142" y="24">x</text>
+    <text x="246" y="166">y</text>
+    <text x="463" y="24">x₁</text>
+    <text x="569" y="166">y₁</text>
+    <text x="105" y="182">P</text>
+    <text x="420" y="182">P₁</text>
+    <text x="201" y="119" fill="#12639c">P′ (x, y)</text>
+    <text x="500" y="93" fill="#9f2764">P₁′ (x₁, y₁)</text>
+    <text x="150" y="121" fill="#12639c">α</text>
+    <text x="459" y="99" fill="#9f2764">α₁</text>
+  </g>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" text-anchor="middle" fill="#202632">
+    <text x="130" y="323">椭球面上的微分圆</text>
+    <text x="451" y="323">投影平面上的变形椭圆</text>
+  </g>
+  <circle cx="130" cy="159" r="3.2" fill="#202632"/>
+  <circle cx="451" cy="159" r="3.2" fill="#202632"/>
+  <circle cx="192.354" cy="123" r="3.6" fill="#12639c"/>
+  <circle cx="487" cy="96.646" r="3.6" fill="#9f2764"/>
+</svg>

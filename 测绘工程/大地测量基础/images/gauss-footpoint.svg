@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="606" height="328" viewBox="0 0 606 328">
+  <title>高斯投影正反算的展开点</title>
+  <desc>P 所在的纬线与中央子午线相交于 Q，从 P 向中央子午线作垂线得到 F。两点的纵坐标分别为 X(B) 和 x。</desc>
+  <defs>
+    <marker id="tip" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0 0 10 4 0 8 2 4Z" fill="#343941"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke-width="1.8" stroke-linecap="round">
+    <path d="M154 304V18 M130 277H580" stroke="#343941" marker-end="url(#tip)"/>
+    <path d="M363 26C390 55 411 87 428 120S467 224 467 277" stroke="#343941"/>
+    <path d="M154 191Q291 191 428 120Q495 85 558 37" stroke="#12639c" stroke-width="2.5"/>
+    <path d="M154 120H428" stroke="#9f2764" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M154 132H166V120" stroke="#9f2764" stroke-width="1.5"/>
+    <path d="M428 120V277 M154 120H54 M154 191H96 M154 277H54" stroke="#707886" stroke-dasharray="4 5" stroke-width="1.2"/>
+    <path d="M54 120V277 M48 120H60 M48 277H60" stroke="#9f2764"/>
+    <path d="M96 191V277 M90 191H102 M90 277H102" stroke="#12639c"/>
+  </g>
+  <circle cx="154" cy="120" r="4.5" fill="#9f2764"/>
+  <circle cx="154" cy="191" r="4.5" fill="#12639c"/>
+  <circle cx="428" cy="120" r="4.5" fill="#202632"/>
+  <g font-family="Cambria, Times New Roman, serif" font-style="italic" font-size="22" fill="#202632" text-anchor="middle">
+    <text x="132" y="27">x</text>
+    <text x="588" y="301">y</text>
+    <text x="134" y="301">O</text>
+    <text x="455" y="129">P</text>
+    <g fill="#12639c">
+      <text x="174" y="216">Q</text>
+      <text x="125" y="241">X(B)</text>
+    </g>
+    <g fill="#9f2764">
+      <text x="135" y="110">F</text>
+      <text x="32" y="204">x</text>
+      <text x="291" y="110">y</text>
+    </g>
+  </g>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#202632">
+    <text x="169" y="43">中央子午线</text>
+    <text x="489" y="215">经线</text>
+    <text x="490" y="104" fill="#12639c">纬线</text>
+    <text x="489" y="303">赤道</text>
+  </g>
+</svg>

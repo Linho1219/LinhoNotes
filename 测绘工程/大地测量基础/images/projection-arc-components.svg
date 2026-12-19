@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="712" height="286" viewBox="0 0 712 286">
+  <title>微分弧段的经、纬线分量及其投影</title>
+  <desc>椭球面上的微小经纬格网在一般投影下成为平行四边形。投影后的经纬线夹角为 θ，用余弦定理求对角线时用其补角。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 8" refX="9" refY="4" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" orient="auto">
+      <path d="M0 0 10 4 0 8 2 4Z" fill="#343941"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#343941" stroke-width="1.6">
+    <path d="M44 197V30M373 197 440 27.67"/>
+    <path d="M44 197H240M373 197H588"/>
+    <path d="M44 73H192M428 58H580" stroke-dasharray="6 5"/>
+    <path d="M192 73V197M580 58 525 197"/>
+    <path d="M179 197V184H192"/>
+    <path d="M312 136H356" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M44 197 192 73" stroke="#12639c" stroke-width="2.4"/>
+    <path d="M373 197 580 58" stroke="#9f2764" stroke-width="2.4"/>
+    <path d="M44 159A38 38 0 0 1 73.13 172.60" stroke="#12639c"/>
+    <path d="M387.72 159.81A40 40 0 0 1 413 197M498 197A27 27 0 0 1 534.93 171.89" stroke="#ad5500"/>
+  </g>
+  <g font-family="Cambria, Times New Roman, serif" font-size="22" font-style="italic" fill="#202632" text-anchor="middle">
+    <text x="29" y="219">P</text>
+    <text x="204" y="62">P′</text>
+    <text x="209" y="220">P″</text>
+    <text x="355" y="219">P₁</text>
+    <text x="592" y="47">P₁′</text>
+    <text x="542" y="220">P₁″</text>
+    <text x="65" y="147" fill="#12639c">A</text>
+    <text x="99" y="125" fill="#12639c"><tspan font-style="normal">d</tspan>S</text>
+    <text x="459" y="115" fill="#9f2764"><tspan font-style="normal">d</tspan>s</text>
+    <text x="429" y="186" fill="#ad5500">θ</text>
+    <text x="495" y="162" font-size="20" fill="#ad5500"><tspan font-style="normal">180° − </tspan>θ</text>
+    <text x="118" y="232">N<tspan font-style="normal"> cos </tspan>B<tspan font-style="normal"> d</tspan>l</text>
+    <text x="249" y="143">N<tspan font-style="normal"> cos </tspan>B<tspan font-style="normal"> d</tspan>q</text>
+    <text x="449" y="232">N<tspan font-style="normal"> cos </tspan>B<tspan font-style="normal"> d</tspan>l · m<tspan font-size="15" dy="4">B</tspan></text>
+    <text x="627" y="143">N<tspan font-style="normal"> cos </tspan>B<tspan font-style="normal"> d</tspan>q · m<tspan font-size="15" dy="4">L</tspan></text>
+  </g>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" text-anchor="middle" fill="#202632">
+    <text x="118" y="274">椭球面</text>
+    <text x="449" y="274">投影平面</text>
+  </g>
+  <g fill="#202632">
+    <circle cx="44" cy="197" r="3.5"/>
+    <circle cx="192" cy="73" r="3.5"/>
+    <circle cx="192" cy="197" r="3.5"/>
+    <circle cx="373" cy="197" r="3.5"/>
+    <circle cx="580" cy="58" r="3.5"/>
+    <circle cx="525" cy="197" r="3.5"/>
+  </g>
+</svg>

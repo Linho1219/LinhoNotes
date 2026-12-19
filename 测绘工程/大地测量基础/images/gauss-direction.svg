@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="350" viewBox="0 0 590 350">
+  <title>从大地方位角换算到坐标方位角</title>
+  <desc>由子午线北向顺时针转到坐标北为收敛角，由投影曲线起点的切线转到弦线为方向改化角。本图两角均为正。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 8" refX="9" refY="4" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" orient="auto">
+      <path d="M0 0 10 4 0 8 2 4Z" fill="#343941"/>
+    </marker>
+    <marker id="correction" viewBox="0 0 10 8" refX="9" refY="4" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M0 0 10 4 0 8 2 4Z" fill="#ad5500"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke-width="1.8" stroke-linecap="round">
+    <path d="M164 190 84 40" stroke="#343941" marker-end="url(#arrow)"/>
+    <path d="M164 190V35" stroke="#343941" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+    <path d="M164 190 531 151.6" stroke="#12639c" stroke-dasharray="7 5"/>
+    <path d="M164 190Q403 165 508 329" stroke="#12639c" stroke-width="2.4"/>
+    <path d="M164 190 508 329" stroke="#9f2764" stroke-width="2.4"/>
+    <path d="M134.8 135.3A62 62 0 0 1 225.7 183.5" stroke="#12639c"/>
+    <path d="M164 60A130 130 0 0 1 284.5 238.7" stroke="#9f2764"/>
+    <path d="M121.6 110.6A90 90 0 0 1 164 100" stroke="#ad5500" marker-end="url(#correction)"/>
+    <path d="M341 171.5A178 178 0 0 1 329 256.7" stroke="#ad5500" marker-end="url(#correction)"/>
+    <path d="M416 236.5 450 211H470" stroke="#12639c" stroke-width="1.2"/>
+  </g>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" text-anchor="middle" fill="#202632">
+    <text x="72" y="23">子午线北向</text>
+    <text x="164" y="23">坐标北</text>
+    <text x="535" y="137" fill="#12639c">切线</text>
+    <text x="514" y="217" fill="#12639c">投影曲线</text>
+    <text x="263" y="262" fill="#9f2764">弦线</text>
+  </g>
+  <g font-family="Cambria, Times New Roman, serif" font-size="24" font-style="italic" text-anchor="middle">
+    <text x="226" y="133" fill="#12639c">A₁₂</text>
+    <text x="289" y="106" fill="#9f2764">T₁₂</text>
+    <text x="134" y="81" fill="#ad5500">γ₁</text>
+    <text x="366" y="246" fill="#ad5500">δ₁₂</text>
+    <text x="140" y="211" fill="#202632">P₁</text>
+    <text x="536" y="337" fill="#202632">P₂</text>
+  </g>
+  <circle cx="164" cy="190" r="4" fill="#202632"/>
+  <circle cx="508" cy="329" r="4" fill="#202632"/>
+</svg>

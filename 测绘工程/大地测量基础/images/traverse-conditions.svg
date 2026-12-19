@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="318" viewBox="0 0 560 318">
+  <title>有两个独立闭合环的导线网</title>
+  <desc>实线连接七个设站点，共有八条导线边。上环和下环共用 P、U、Q，三个虚线方向只用于定向。</desc>
+  <g stroke="#343941" stroke-width="2.3" stroke-linejoin="round">
+    <path d="M235 151 349 55 517 143 368 171Z" fill="#d9eefa"/>
+    <path d="M235 151 368 171 517 143 397 257Z" fill="#fce6d0"/>
+    <path d="M70 155 147 135 235 151" fill="none"/>
+    <path d="M70 155 34 68M349 55 462 23M397 257 504 287" fill="none" stroke-dasharray="7 5" stroke-width="1.8"/>
+  </g>
+  <g stroke="#343941" stroke-width="2.3" fill="white">
+    <circle cx="147" cy="135" r="6"/>
+    <circle cx="235" cy="151" r="6"/>
+    <circle cx="368" cy="171" r="6"/>
+    <circle cx="517" cy="143" r="6"/>
+  </g>
+  <g fill="#343941">
+    <path d="M70 145l10 17H60Z M349 45l10 17h-20Z M397 247l10 17h-20Z"/>
+    <path d="M34 58l10 17H24Z M462 13l10 17h-20Z M504 277l10 17h-20Z"/>
+  </g>
+  <g font-family="Cambria, Times New Roman, serif" text-anchor="middle" font-size="24" font-style="italic" fill="#202632">
+    <text x="329" y="41">A</text>
+    <text x="379" y="282">B</text>
+    <text x="63" y="188">C</text>
+    <text x="489" y="30">A′</text>
+    <text x="531" y="297">B′</text>
+    <text x="59" y="65">C′</text>
+    <text x="217" y="132">P</text>
+    <text x="540" y="150">Q</text>
+    <text x="367" y="155">U</text>
+    <text x="145" y="117">V</text>
+  </g>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" text-anchor="middle">
+    <text x="360" y="113" fill="#12639c">环 1</text>
+    <text x="392" y="214" fill="#984a00">环 2</text>
+  </g>
+</svg>
