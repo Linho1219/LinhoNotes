@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="272" viewBox="0 0 490 272" role="img" aria-label="沿对角线 y=x 拉伸两倍，正方形 OABC 变为平行四边形 OA′B′C′">
+  <g fill="none">
+    <path d="M44 225H274M44 225V10M268 221L274 225 268 229M40 16L44 10 48 16" stroke="black" stroke-width="1.4"/>
+    <path d="M44 180H179V225M44 90H179M89 90V225M44 45H224V225" stroke="#a1a9b4" stroke-dasharray="3 4"/>
+    <path d="M44 225L246 23" stroke="#008674" stroke-width="1.8" stroke-dasharray="7 4"/>
+    <path d="M44 225V135H134V225Z" stroke="#296bb4" fill="#296bb4" fill-opacity=".08" stroke-width="2.4"/>
+    <path d="M44 225L89 90 224 45 179 180Z" stroke="#ce4d28" fill="#ce4d28" fill-opacity=".07" stroke-width="2.4"/>
+  </g>
+  <g font-size="16" font-family="Times New Roman, serif" fill="black" font-style="italic">
+    <text x="276" y="243">x</text><text x="25" y="18">y</text><text x="25" y="242">O</text>
+  </g>
+  <g font-size="16" fill="black">
+    <text x="250" y="24" fill="#008674">y = x</text>
+    <g fill="#296bb4">
+      <text x="25" y="138">A</text><text x="147" y="142">B</text><text x="128" y="245">C</text>
+      <text x="310" y="90">A (0, 1)</text><text x="310" y="116">B (1, 1)</text><text x="310" y="142">C (1, 0)</text>
+    </g>
+    <g fill="#ce4d28">
+      <text x="70" y="83">A′</text><text x="232" y="54">B′</text><text x="186" y="186">C′</text>
+      <text x="310" y="177">A′ (1/2, 3/2)</text><text x="310" y="203">B′ (2, 2)</text><text x="310" y="229">C′ (3/2, 1/2)</text>
+    </g>
+  </g>
+  <g font-size="15" fill="#495967" text-anchor="middle">
+    <text x="89" y="244">1/2</text><text x="179" y="244">3/2</text><text x="224" y="244">2</text>
+    <text x="24" y="185">1/2</text><text x="24" y="95">3/2</text><text x="24" y="50">2</text>
+  </g>
+</svg>

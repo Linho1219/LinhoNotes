@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="448" viewBox="0 0 760 448">
+  <title>de Casteljau 递推法，t = 0.3</title>
+  <desc>灰色为控制多边形，蓝色为第一层分点，绿色为第二层分点，红点位于三次 Bézier 曲线上。</desc>
+  <g fill="none" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M80 400L200 40H560L680 400" stroke="#667085" stroke-dasharray="8 5"/>
+    <path d="M116 292L308 40L596 148" stroke="#2473cb"/>
+    <path d="M173.6 216.4L394.4 72.4" stroke="#02876a"/>
+    <path d="M80 400C200 40 560 40 680 400" stroke="#c33343" stroke-width="3.5"/>
+    <path d="M244 180L261 202H281" stroke="#c33343" stroke-width="1.5"/>
+  </g>
+  <g stroke="white" stroke-width="1.75">
+    <g fill="#344054">
+      <circle cx="80" cy="400" r="6"/><circle cx="200" cy="40" r="6"/>
+      <circle cx="560" cy="40" r="6"/><circle cx="680" cy="400" r="6"/>
+    </g>
+    <g fill="#2473cb">
+      <circle cx="116" cy="292" r="6"/><circle cx="308" cy="40" r="6"/>
+      <circle cx="596" cy="148" r="6"/>
+    </g>
+    <g fill="#02876a">
+      <circle cx="173.6" cy="216.4" r="6"/><circle cx="394.4" cy="72.4" r="6"/>
+    </g>
+    <circle cx="239.84" cy="173.2" r="7" fill="#c33343"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="19">
+    <g fill="#344054">
+      <text x="46" y="429">P<tspan dy="4" font-size="14">0</tspan><tspan dy="-4"> (0, 0)</tspan></text>
+      <text x="76" y="43">P<tspan dy="4" font-size="14">1</tspan><tspan dy="-4"> (20, 60)</tspan></text>
+      <text x="575" y="43">P<tspan dy="4" font-size="14">2</tspan><tspan dy="-4"> (80, 60)</tspan></text>
+      <text x="630" y="429">P<tspan dy="4" font-size="14">3</tspan><tspan dy="-4"> (100, 0)</tspan></text>
+    </g>
+    <g fill="#175ba4">
+      <text x="15" y="297">A<tspan dy="4" font-size="14">0</tspan><tspan dy="-4"> (6, 18)</tspan></text>
+      <text x="262" y="25">A<tspan dy="4" font-size="14">1</tspan><tspan dy="-4"> (38, 60)</tspan></text>
+      <text x="611" y="153">A<tspan dy="4" font-size="14">2</tspan><tspan dy="-4"> (86, 42)</tspan></text>
+    </g>
+    <g fill="#00735b" font-size="18">
+      <text x="10" y="207">B<tspan dy="4" font-size="14">0</tspan><tspan dy="-4"> (15.6, 30.6)</tspan></text>
+      <text x="347" y="117" font-size="17">B<tspan dy="4" font-size="14">1</tspan><tspan dy="-4"> (52.4, 54.6)</tspan></text>
+    </g>
+    <text x="290" y="208" fill="#b82333" font-weight="bold">P(0.3) = (26.64, 37.8)</text>
+  </g>
+</svg>

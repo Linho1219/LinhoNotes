@@ -1,6 +1,7 @@
-Const PI As Double = 3.141592653589793
+Option Explicit
 
-' === 科赫雪花生成 ===
+Private Const PI As Double = 3.141592653589793
+
 Public Sub DrawKochSnowflake()
   Dim depth As Integer
   depth = 4 ' 迭代深度，3*4^4=768 条线段
@@ -14,7 +15,6 @@ Public Sub DrawKochSnowflake()
   v2(0) = L : v2(1) = 0 : v2(2) = 0
   v3(0) = L / 2 : v3(1) = H : v3(2) = 0
 
-  ' 三条边分别递归 (V1->V2、V2->V3、V3->V1)，首尾相接自动闭合
   KochRecursive v1, v2, depth
   KochRecursive v2, v3, depth
   KochRecursive v3, v1, depth
@@ -26,15 +26,13 @@ Public Sub DrawKochSnowflake()
     "周长 = " & Round(3 * L * (4 / 3) ^ depth, 4)
 End Sub
 
-Sub KochRecursive(p1() As Double, p2() As Double, _
+Private Sub KochRecursive(p1() As Double, p2() As Double, _
     ByVal depth As Integer)
   If depth = 0 Then
-    ' 递归终止：绘制当前线段
     ThisDrawing.ModelSpace.AddLine p1, p2
     Exit Sub
   End If
 
-  ' 三等分点 pa、pb
   Dim dx As Double, dy As Double
   dx = (p2(0) - p1(0)) / 3
   dy = (p2(1) - p1(1)) / 3
@@ -43,7 +41,6 @@ Sub KochRecursive(p1() As Double, p2() As Double, _
   pb(0) = p1(0) + 2 * dx : pb(1) = p1(1) + 2 * dy : pb(2) = 0
 
   ' pc：向量 (dx,dy) 顺时针旋转 60deg 后加到 pa 上
-  ' 顶点按逆时针排列，顺时针旋转即为朝外凸起
   Dim cs As Double, sn As Double
   cs = Cos(PI / 3)
   sn = Sin(PI / 3)
@@ -52,7 +49,6 @@ Sub KochRecursive(p1() As Double, p2() As Double, _
   pc(1) = pa(1) - dx * sn + dy * cs
   pc(2) = 0
 
-  ' 递归生成4段
   KochRecursive p1, pa, depth - 1
   KochRecursive pa, pc, depth - 1
   KochRecursive pc, pb, depth - 1

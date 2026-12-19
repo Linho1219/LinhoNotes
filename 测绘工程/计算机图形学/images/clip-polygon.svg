@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="636" height="330" viewBox="0 0 636 330" role="img" aria-label="八边形经矩形窗口裁剪后的十二个顶点">
+  <path fill="#296bb430" stroke="#296bb4" stroke-width="2" stroke-dasharray="6 4" d="M126 69H510V261H126Z"/>
+  <path fill="none" stroke="#788696" stroke-width="2" d="M174 21L30 117L78 309L270 213L318 309L606 165L318 21L222 165Z"/>
+  <path fill="#ce4d28" fill-opacity="0.12" stroke="#ce4d28" stroke-width="2.5" d="M126 261H174L270 213L294 261H414L510 213V117L414 69H286L222 165L190 69H126Z"/>
+  <g fill="#ce4d28">
+    <circle cx="126" cy="261" r="4"/><circle cx="174" cy="261" r="4"/><circle cx="270" cy="213" r="4"/>
+    <circle cx="294" cy="261" r="4"/><circle cx="414" cy="261" r="4"/><circle cx="510" cy="213" r="4"/>
+    <circle cx="510" cy="117" r="4"/><circle cx="414" cy="69" r="4"/><circle cx="286" cy="69" r="4"/>
+    <circle cx="222" cy="165" r="4"/><circle cx="190" cy="69" r="4"/><circle cx="126" cy="69" r="4"/>
+  </g>
+  <g fill="#788696">
+    <circle cx="126" cy="53" r="3.5"/><circle cx="126" cy="285" r="3.5"/>
+  </g>
+  <g font-size="18" fill="#4d6278">
+    <text x="178" y="21">A</text><text x="11" y="119">B</text><text x="61" y="322">C</text>
+    <text x="313" y="326">E</text><text x="612" y="170">F</text><text x="311" y="17">G</text>
+    <text x="114" y="46">1</text><text x="121" y="307">2</text>
+  </g>
+  <g font-size="18" fill="#ab3e1e">
+    <text x="107" y="267">3</text><text x="175" y="281">4</text><text x="265" y="203">D</text>
+    <text x="281" y="281">5</text><text x="415" y="281">6</text><text x="521" y="220">7</text>
+    <text x="521" y="121">8</text><text x="416" y="60">9</text><text x="276" y="60">I</text>
+    <text x="217" y="186">H</text><text x="196" y="61">J</text><text x="103" y="78">K</text>
+  </g>
+</svg>

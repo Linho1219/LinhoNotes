@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="240" viewBox="0 0 630 240" role="img" aria-label="矩形窗口的区域编码，两个端点按位与为零的线段仍可能错过窗口">
+  <g stroke="#718096" stroke-width="1.2" stroke-dasharray="5 4">
+    <path d="M103 10V224M197 10V224M16 78H284M16 158H284"/>
+    <path d="M396 10V215M532 10V215M328 49H602M328 185H602"/>
+  </g>
+  <g stroke="#296bb4" stroke-width="2" fill="#296bb430">
+    <rect x="103" y="78" width="94" height="80"/>
+    <rect x="396" y="49" width="136" height="136"/>
+  </g>
+  <g text-anchor="middle" fill="black" font-family="Consolas, monospace" font-size="18">
+    <text x="58" y="50">1001</text><text x="150" y="50">1000</text><text x="242" y="50">1010</text>
+    <text x="58" y="124">0001</text><text x="150" y="124" fill="#296bb4" font-weight="bold">0000</text><text x="242" y="124">0010</text>
+    <text x="58" y="198">0101</text><text x="150" y="198">0100</text><text x="242" y="198">0110</text>
+  </g>
+  <path stroke="#788696" stroke-width="2.5" d="M362 62.6L409.6 15M362 117H566"/>
+  <path stroke="#ce4d28" stroke-width="4" d="M396 117H532"/>
+  <g fill="black">
+    <circle cx="362" cy="62.6" r="3.5"/><circle cx="409.6" cy="15" r="3.5"/>
+    <circle cx="362" cy="117" r="3.5"/><circle cx="566" cy="117" r="3.5"/>
+  </g>
+  <g fill="#ce4d28">
+    <circle cx="396" cy="117" r="4"/><circle cx="532" cy="117" r="4"/>
+  </g>
+  <g fill="black" font-size="16" font-family="Consolas, monospace">
+    <text x="333" y="83">0001</text><text x="418" y="21">1000</text>
+    <text x="333" y="139">0001</text><text x="557" y="139">0010</text>
+    <text x="400" y="204" fill="#296bb4">(0,0)</text>
+    <text x="537" y="43" fill="#296bb4">(200,200)</text>
+  </g>
+</svg>

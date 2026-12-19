@@ -1,8 +1,8 @@
-Const PI As Double = 3.141592653589793
+Option Explicit
+
+Private Const PI As Double = 3.141592653589793
 
 Public Sub DrawSweepSolid1()
-  ' --- 1. 平移扫描：创建 L 形拉伸实体 ---
-  ' 定义 L 形截面 (多段线)
   Dim lPts(0 To 11) As Double
   lPts(0) = 0: lPts(1) = 0
   lPts(2) = 10: lPts(3) = 0
@@ -17,7 +17,6 @@ Public Sub DrawSweepSolid1()
   Dim regionObj As Variant
   regionObj = ThisDrawing.ModelSpace.AddRegion(lProfile)
 
-  ' 拉伸高度 15，锥角 0deg
   Dim extrudedSolid As Acad3DSolid
   Set extrudedSolid = ThisDrawing.ModelSpace.AddExtrudedSolid( _
     regionObj(0), 15, 0)
@@ -27,8 +26,6 @@ Public Sub DrawSweepSolid1()
 End Sub
 
 Public Sub DrawSweepSolid2()
-  ' --- 2. 旋转扫描：创建花瓶形旋转体 ---
-  ' 定义旋转截面(多段线近似花瓶轮廓)
   Dim rPts(0 To 13) As Double
   rPts(0) = 0: rPts(1) = 0  ' 底部中心
   rPts(2) = 3: rPts(3) = 0  ' 底部边缘
@@ -51,7 +48,6 @@ Public Sub DrawSweepSolid2()
   axisPt(0) = 0: axisPt(1) = 0: axisPt(2) = 0
   axisDir(0) = 0: axisDir(1) = 1: axisDir(2) = 0
 
-  ' 旋转角度：2*PI (360deg)
   Dim revolvedSolid As Acad3DSolid
   Set revolvedSolid = ThisDrawing.ModelSpace.AddRevolvedSolid( _
     regionObj(0), axisPt, axisDir, 2 * PI)
