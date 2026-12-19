@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="258" viewBox="0 0 744 258" role="img" aria-labelledby="title desc">
+  <title id="title">两个核心点共享一个边界点</title>
+  <desc id="desc">一个网格边长为一。以 B 和 F 为圆心的两个半径为一的邻域在 D 点相切，H 为噪声。</desc>
+  <defs>
+    <circle id="core" r="9" fill="#15605a" stroke="white" stroke-width="2"/>
+    <circle id="boundary" r="7" fill="white" stroke="#bd4a1c" stroke-width="3"/>
+  </defs>
+  <g stroke="#bbb" stroke-width="1.2" fill="none">
+    <path d="M34 74H708M34 152H708M60 46V224M138 46V224M216 46V224M294 46V224M372 46V224M450 46V224M528 46V224M606 46V224M684 46V224"/>
+  </g>
+  <g fill="#4bc7b030" fill-opacity=".6" stroke="#268077" stroke-width="2" stroke-dasharray="6 4">
+    <circle cx="138" cy="152" r="78"/><circle cx="294" cy="152" r="78"/>
+  </g>
+  <use href="#boundary" x="60" y="152"/><use href="#core" x="138" y="152"/>
+  <use href="#boundary" x="138" y="74"/><use href="#boundary" x="216" y="152"/>
+  <use href="#boundary" x="294" y="74"/><use href="#core" x="294" y="152"/>
+  <use href="#boundary" x="372" y="152"/>
+  <path d="M599 67l14 14m0 -14 -14 14" stroke="#333" stroke-width="3"/>
+  <g text-anchor="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="19" fill="black">
+    <text x="60" y="132">A</text><text x="138" y="132">B</text><text x="138" y="55">C</text>
+    <text x="216" y="132">D</text><text x="294" y="55">E</text><text x="294" y="132">F</text>
+    <text x="372" y="132">G</text><text x="606" y="55">H</text>
+    <text x="19" y="80">1</text><text x="19" y="158">0</text>
+    <text x="60" y="248">0</text><text x="138" y="248">1</text><text x="216" y="248">2</text>
+    <text x="294" y="248">3</text><text x="372" y="248">4</text><text x="450" y="248">5</text>
+    <text x="528" y="248">6</text><text x="606" y="248">7</text><text x="684" y="248">8</text>
+    <text x="566" y="194" font-size="17">每格边长为 1</text>
+  </g>
+</svg>

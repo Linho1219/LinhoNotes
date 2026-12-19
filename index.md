@@ -38,6 +38,10 @@ features:
     details: 周末甚至是工作日傍晚都能去的城市短途微旅行记录。
     link: 微旅行日记/
 
+  - title: 人工智能概论
+    details: 同济大学人工智能概论公共课的应试速通笔记。
+    link: 人工智能概论/
+
   - title: 算法相关
     details: 包含算法学习与做题笔记。基于 C++。
     link: 算法相关/

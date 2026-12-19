@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="380" viewBox="0 0 680 380" role="img" aria-labelledby="title desc">
+  <title id="title">线性支持向量机的最大间隔</title>
+  <desc id="desc">横坐标为一的两个负类样本和横坐标为五的一个正类样本是支持向量。分类线为横坐标等于三的直线，两侧各宽两个单位。</desc>
+  <defs>
+    <path id="minus" d="M0 -10 10 8H-10Z" fill="#bf4b26"/>
+    <circle id="plus" r="9" fill="#126c9d"/>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="black"/></marker>
+  </defs>
+  <rect x="174" y="48" width="336" height="284" fill="#36998e20"/>
+  <path d="M90 80H630M90 164H630M90 248H630" stroke="#888" stroke-dasharray="3 5"/>
+  <path d="M60 332H640M90 349V38" stroke="black" stroke-width="1.6" marker-end="url(#arr)" fill="none"/>
+  <path d="M174 48V332M510 48V332" stroke="#36746e" stroke-width="2" stroke-dasharray="7 6"/>
+  <path d="M342 48V332" stroke="#154f4a" stroke-width="3"/>
+  <path d="M178 126H338M346 126H506" stroke="black" stroke-width="1.6" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <g text-anchor="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="18" fill="black">
+    <text x="174" y="30">f = −1</text><text x="342" y="30" font-weight="bold">分类线  f = 0</text><text x="510" y="30">f = +1</text>
+    <text x="258" y="114">2</text><text x="426" y="114">2</text>
+    <text x="62" y="86">3</text><text x="62" y="170">2</text><text x="62" y="254">1</text>
+    <text x="90" y="364">0</text><text x="174" y="364">1</text><text x="342" y="364">3</text><text x="510" y="364">5</text><text x="594" y="364">6</text>
+    <text x="652" y="338" font-style="italic">x₁</text><text x="90" y="24" font-style="italic">x₂</text>
+    <text x="126" y="295" fill="#a63919">负类</text><text x="569" y="295" fill="#115780">正类</text>
+  </g>
+  <use href="#minus" x="174" y="80"/><use href="#minus" x="174" y="248"/><use href="#minus" x="90" y="164"/>
+  <use href="#plus" x="510" y="164"/><use href="#plus" x="594" y="80"/>
+  <g fill="none" stroke="#334155" stroke-width="1.4">
+    <circle cx="174" cy="80" r="16"/><circle cx="174" cy="248" r="16"/><circle cx="510" cy="164" r="16"/>
+  </g>
+</svg>
