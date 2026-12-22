@@ -1,10 +1,6 @@
 # 2 AutoLISP 语言基础
 
-> [!caution]
->
-> 整理中，本页含未经人类审编的 LLM 生成初稿。
-
-## AutoLISP 介绍与 Visual LISP 开发环境
+## AutoLISP 介绍与开发环境
 
 在 AutoCAD 中执行命令 `VLIDE`，即可启动 AutoCAD 内置的 Visual LISP 开发环境。点击左上角新建文件（<kbd>Ctrl</kbd> <kbd>N</kbd>），即可打开编辑窗口。
 
@@ -57,6 +53,7 @@ Lisp 中一切操作皆为函数调用，一切函数调用均为 `(函数名 �
 
 `+`、`-`、`*`、`/` 也以函数形式呈现。其他常用函数还有：
 
+- 加一 `1+`
 - 取模 `rem`
 - 平方根 `sqrt`
 - 乘方 `expt`
@@ -70,6 +67,7 @@ Lisp 中一切操作皆为函数调用，一切函数调用均为 `(函数名 �
 (* 5 6)     ; 5*6=30
 (/ 5 2)     ; 5/2=2，整数除法舍去小数部分
 (/ 5.0 2)   ; 5.0/2=2.5
+(1+ 5)      ; 5+1=6
 (/ (+ 2 3) 2.0) ; (2+3)/2.0=2.5
 
 (rem 10 3)  ; 10%3=1
@@ -82,7 +80,7 @@ Lisp 中一切操作皆为函数调用，一切函数调用均为 `(函数名 �
 (max 1 2 3) ; 3
 ```
 
-AutoLISP 只提供三个三角函数：正弦 `sin`、余弦 `cos` 和反正切 `atan`（注意不要和 AutoCAD VBA 中的反正切 `Atn` 混淆），此外还提供了圆周率的内建常量 `pi` 可以直接使用。
+AutoLISP 只提供三个三角函数：正弦 `sin`、余弦 `cos` 和反正切 `atan`（注意不要和 AutoCAD VBA 中的反正切 `Atn` 混淆），参数均为弧度。此外还提供了圆周率的内建常量 `pi` 可以直接使用。
 
 ```lisp
 (sin (/ pi 6)) ; sin(pi/6)=0.5
@@ -120,7 +118,7 @@ AutoLISP 中的浮点数称为 `real`，是双精度浮点数，自然也逃脱�
 字符串使用双引号 `"` 引起。这里介绍三个常用函数：
 
 - `strcat` 合并多个字符串
-- `substr` 接收字符串、**起始下标（从 1 开始）和子串长度**，返回子串
+- `substr` 接收字符串、**起始下标（==从 1 开始==）和子串长度**，返回子串
 - `strcase` 更改大小写，第二个参数为假转大写，为真转小写
 
 ```lisp
@@ -133,6 +131,23 @@ AutoLISP 中的浮点数称为 `real`，是双精度浮点数，自然也逃脱�
 (strcase "Case" nil) ; "CASE"
 (strcase "Case" T)   ; "case"
 ```
+
+### 类型转换
+
+整数与浮点不能直接参与字符串表达式，否则会报错。
+
+```lisp
+(strcat 10 "m") ;[!code error]
+; 错误: 参数类型错误: stringp 10
+```
+
+AutoLISP 提供了整数、浮点、字符串之间的转换函数。函数命名比较奇怪。
+
+| 源 \ 目标 | 整数   | 浮点    | 字符串 |
+| --------- | ------ | ------- | ------ |
+| 整数      | /      | `float` | `itoa` |
+| 浮点      | `fix`  | /       | `rtos` |
+| 字符串    | `atoi` | `atof`  | /      |
 
 ## 流程控制
 
@@ -179,6 +194,31 @@ AutoLISP 中的浮点数称为 `real`，是双精度浮点数，自然也逃脱�
 ```lisp
 (defun f4 (x y)
   (- (+ (sqrt (+ (* x x) (* y y))) (* x x) (* y x 3)) x (* y 2))
+)
+```
+
+:::
+
+::: example
+
+编写一个函数，将弧度转换为度分秒后打印。
+
+---
+
+```lisp
+(defun rad2dms(rad)
+  (setq totdeg (* (/ rad pi) 180))
+  (setq degs (fix totdeg))
+  (setq rest1 (- totdeg degs))
+  (setq rest1 (* rest1 60))
+  (setq mins (fix rest1))
+  (setq rest2 (- rest1 mins))
+  (setq secs (fix (* rest2 60)))
+  (princ (strcat (rtos degs) "°"
+                 (rtos mins) "'"
+                 (rtos secs) "\""
+  ))
+  (princ)
 )
 ```
 
@@ -260,7 +300,9 @@ AutoLISP 中有 `repeat`、`while`、`foreach` 三种循环。
 
 所以我们接下来就介绍 AutoLISP 中的列表。
 
-## 列表
+## 列表与点对
+
+### 列表
 
 我们已经知道，`(3 4 0)` 作为表达式会尝试调用名为 `3` 的函数，并不是表。
 
@@ -275,7 +317,52 @@ AutoLISP 中有两种构造表的方式：
 (setq p (list x y)) ; (3 4)
 ```
 
-在我们的使用场景下绝大部分时候应该使用 `list`。不过二者元素都是字面量时效果是相同的，而且 `'()` 更短，此时用 `'()` 却是也可以。
+在我们的使用场景下绝大部分时候应该使用 `list`。不过二者元素都是字面量时效果是相同的，而且 `'()` 更短，此时用 `'()` 确实也可以。
+
+表也可以嵌套：
+
+```lisp
+(setq l1 (list 1 2 3))
+(setq l2 (list 4 5 6))
+(list l1 l2)  ; ((1 2 3) (4 5 6))
+```
+
+表有不少操作函数需要记忆：
+
+- 取出
+  - `(car 表)` 取表首元素
+  - `(cdr 表)` 取表余，即去掉表中第一个元素后返回新表
+  - `(cadr 表)` 取表的第二个元素
+  - `(caddr 表)` 取表的第三个元素
+  - `(last 表)` 取表的最后一个元素
+  - `(nth 下标 表)` 返回表的第 $k$ 个元素（==下标从 0 开始==）
+  - `(length 表)` 取表长度
+- 构造
+  - `(cons 元素 表)` 将元素插入为**表首**，返回新表
+  - `(append 表 表 [...])` 将多个表合并为一个新表
+  - `(reverse 表)` 颠倒表的顺序，返回新表
+  - `(subst 新元素 老元素 表)` 替换表中的元素，返回新表（注意参数顺序）
+
+> [!warning]
+>
+> `(substr 字符串 起始下标 长度)` 的下标从 1 开始，`(nth 下标 表)` 的下标从 0 开始！
+
+```lisp
+(setq x 3 y 4)
+'(x y 0)              ; (X Y 0)，原始符号不求值直接放入
+(setq p (list x y 0)) ; (3 4 0)
+(car p)               ; 3
+(cdr p)               ; (4 0)
+(cadr p)              ; 4
+(caddr p)             ; 0
+(nth 1 p)             ; 4
+(length p)            ; 3
+(reverse p)           ; (0 4 3)
+(cons 2 p)            ; (2 3 4 0)
+(append p '(5 6))     ; (3 4 0 5 6)
+(member 4 p)          ; (4 0)
+(subst 8 4 p)         ; (3 8 0)
+```
 
 > [!note]
 >
@@ -289,7 +376,7 @@ AutoLISP 中有两种构造表的方式：
 > 'x
 > ; 等价于
 > (quote x)
-> 
+>
 > '(x y)
 > ; 等价于
 > (quote (x y))
@@ -309,13 +396,13 @@ AutoLISP 中有两种构造表的方式：
 > (setq x 3)
 > (setq y 4)
 > (setq expr '(+ x y))
-> 
+>
 > (eval expr) ; 3+4=7
-> 
+>
 > (setq x 6)
 > (eval expr) ; 6+4=10
-> 
-> (setq expr (append expr '(3))) ; (+ x y 3) 
+>
+> (setq expr (append expr '(3))) ; (+ x y 3)
 > (eval expr) ; 6+4+3=13
 > ```
 >
@@ -325,91 +412,20 @@ AutoLISP 中有两种构造表的方式：
 >
 > 这部分内容我们点到为止，如果读者有兴趣，不妨自行查找其他资料学习。
 
-## 表与点坐标
+### 点对
 
-要表示数据，在左括号前加单引号，禁止求值。要用变量的**值**构造表，用 `list`。
-
-```lisp
-(setq x 3 y 4)
-'(x y 0)                    ; (X Y 0)
-(setq p (list x y 0))       ; (3 4 0)
-(car p)                     ; 3，首项
-(cdr p)                     ; (4 0)，去掉首项后剩下的表
-(cadr p)                    ; 4，即 (car (cdr p))
-(caddr p)                   ; 0
-(nth 1 p)                   ; 4，下标从 0 开始
-(length p)                  ; 3
-(reverse p)                 ; (0 4 3)，p 本身未变
-(cons 2 p)                  ; (2 3 4 0)
-(append p '(5 6))           ; (3 4 0 5 6)
-(member 4 p)                ; (4 0)，找不到返回 nil
-(subst 8 4 p)               ; (3 8 0)，新值在前
-```
-
-设 `p`、`q` 为两个点。`(list p q)` 得到点表 `((3 4 0) (6 8 0))`，`(append p q)` 则把两点拆成了六个数。取第二个点的横坐标用 `(car (cadr pts))`。
-
-`(cons 8 "房屋")` 的第二个参数不是表，结果为点对 `(8 . "房屋")`，其 `cdr` 直接是字符串 `"房屋"`。后面实体表的图层名就这样存放。
-
-### 循环
-
-- `while` 每轮先判断条件。适合不断要点，直到回车。
-- `repeat` 给定循环次数。适合已知长度的选择集。
-- `foreach` 依次取表中各项。适合已有坐标表、数字表。
+特别地，当 `cons` 的第二个参数不是表时，将构造一个「点表」，两个元素之间多了一个符号 `.`。对于点表，`car` 得到第一项，`cdr` 表余函数将直接得到第二项，`cadr` 反而会报错：
 
 ```lisp
-(defun readnums (/ a xs)
-  (while (setq a (getreal "\n输入实数，回车结束："))
-    (setq xs (cons a xs)))
-  (reverse xs))
+(cons 10 20) ; (10 . 20)
+; 等价于
+'(10 . 20)
+
+(car '(10 . 20)) ; 10
+(cdr '(10 . 20)) ; 20
+
+(cadr '(10 . 20)) ; [!code error]
+; 错误: 参数类型错误: consp 20
 ```
 
-执行 `(setq nums (readnums))`。输入 5、0、−2，依次得到 `(5)`、`(0 5)`、`(-2 0 5)`。`setq` 返回刚输入的数，0 也会进循环。回车时返回 `nil`，退出后再颠倒一次，恢复输入顺序。
-
-```lisp
-(defun stats (xs / total prod lo hi idx pos v)
-  (if xs
-    (progn
-      (setq total 0 prod 1 lo (car xs) hi lo idx 0 pos 0)
-      (foreach v xs
-        (setq total (+ total v) prod (* prod v) hi (max hi v))
-        (if (< v lo) (setq lo v pos idx))
-        (setq idx (1+ idx)))
-      (list total prod lo hi pos))))
-```
-
-`(stats '(5 0 -2 -2))` 返回 `(1 0 -2 5 2)`，即和、积、最小值、最大值、最小值的下标。下标 2 即第 3 个。若将 `<` 改为 `<=`，得到最后一次出现的位置。最小值用首项初始化，若初始化为 0，全为正数时就会出错。
-
-## 角度与几何运算
-
-`sin`、`cos`、`angle`、`polar` 使用弧度。度转弧度乘 $\pi/180$，反过来乘 $180/\pi$。
-
-```lisp
-(defun rad (deg) (* deg (/ pi 180.0)))
-(defun deg (a) (* a (/ 180.0 pi)))
-
-(defun dms (a / n)
-  (setq n (fix (+ 0.5 (* 3600 (abs (deg a))))))
-  (list (if (< a 0) "-" "+")
-        (fix (/ n 3600))
-        (fix (/ (rem n 3600) 60))
-        (rem n 60)))
-```
-
-`(dms (rad 60.21))` 返回 `("+" 60 12 36)`。先将角的绝对值四舍五入到整秒，再拆成度分秒，避免算出 60 秒还要进位。符号单列，可以表示 $-0^\circ30'$。反算时，先将 $60^\circ12'36''$ 写成 `(+ 60 (/ 12 60.0) (/ 36 3600.0))`，再传给 `rad`。
-
-若只需转换显示格式，`(angtof "60.21" 0)` 将十进制度字符串转为弧度，`(angtos a 1 4)` 按度分秒输出。注意 [角度单位代码](https://help.autodesk.com/cloudhelp/2024/FRA/AutoCAD-LT-AutoLISP-Reference/files/GUID-C2D277B4-2F59-423F-9C56-E5A1DEFE0CCE.htm) 中 4 表示测量员单位（象限角），不能直接把 `60.1236` 当成度分秒输入。
-
-```lisp
-(setq p '(0 0) q '(3 4))
-(distance p q)                        ; 5.0
-(angle p q)                           ; 约 0.9273 rad
-(polar p (angle p q) 5.0)             ; 约 (3.0 4.0)
-(inters p q '(0 4) '(3 0))            ; (1.5 2.0)
-(inters p q '(6 0) '(6 1))            ; nil
-(inters p q '(6 0) '(6 1) nil)        ; (6.0 8.0)
-```
-
-- `angle` 求从 p 指向 q 的方向角，默认从东逆时针量。测量方位角可写成 `(rem (+ 450.0 (- (deg (angle p q)))) 360.0)`，本例约为 36.87°。
-- `polar` 从起点出发，给方向和距离求终点。方向加 $\pi/2$ 得左侧垂线方向。
-- `inters` 默认求两线段交点，末尾加 `nil` 求两条无限长直线的交点。
-- 两点均为三维点时 `distance` 求斜距。求平距可先用 `(list (car p) (cadr p))` 取平面坐标。以下绘图均假定在世界坐标系的同一水平面上。
+我们将在下一节中详细了解点表的用途。
