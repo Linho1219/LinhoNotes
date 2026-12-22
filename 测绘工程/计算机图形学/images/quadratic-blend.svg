@@ -1,23 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="310" viewBox="0 0 640 310" role="img" aria-labelledby="title desc">
-  <title id="title">两条抛物线在公共区间上的加权平均</title>
-  <desc id="desc">将蓝色和橙色的抛物线加权合成为红色曲线。横坐标为 1.75 时，右抛物线权重较大。</desc>
-  <g font-family="Arial, Microsoft YaHei, sans-serif" font-size="15" fill="#26344a">
+  <g font-family="sans-serif" font-size="15" fill="#26344a">
     <rect x="230" y="52" width="180" height="216" fill="#54698d18"/>
     <path d="M50 52H590M50 124H590M50 196H590M230 52V268M410 52V268M590 52V268" stroke="#a6b0b9" fill="none"/>
     <path d="M50 43V268H610" stroke="#708397" fill="none"/>
-    <g text-anchor="middle">
-      <text x="50" y="290">0</text><text x="230" y="290">1</text>
-      <text x="410" y="290">2</text><text x="590" y="290">3</text>
-      <text x="365" y="290" fill="#ba3035">1.75</text>
-      <text x="32" y="202">1</text><text x="32" y="130">2</text><text x="32" y="58">3</text>
-    </g>
     <g fill="none" stroke-width="2.5" stroke-dasharray="7 4">
       <path d="M50 268Q230 16 410 196M95 24h35" stroke="#2165bd"/>
       <path d="M230 124Q410 304 590 52M261 24h35" stroke="#ce711b"/>
     </g>
     <text x="138" y="29">左抛物线</text><text x="304" y="29">右抛物线</text>
     <text x="470" y="29">加权平均</text>
-    <path d="M365 157.75V268" fill="none" stroke="#8494a5" stroke-dasharray="3 3"/>
     <path d="M365 157.75V198.25" stroke="#8494a5" stroke-width="2"/>
     <path d="M427 24h35M230,124.00 234.49999999999997,123.18 239,122.54 243.5,122.15 248.00000000000003,122.02 252.5,122.20 257,122.70 261.5,123.54 266,124.71 270.5,126.23 275,128.08 279.5,130.25 284,132.72 288.5,135.47 293,138.48 297.5,141.71 302,145.13 306.5,148.71 311,152.40 315.5,156.18 320,160.00 324.5,163.82 329,167.60 333.5,171.29 338,174.87 342.5,178.29 347,181.52 351.5,184.53 356,187.28 360.5,189.75 365,191.92 369.5,193.77 374,195.29 378.5,196.46 383,197.30 387.5,197.80 392,197.98 396.5,197.85 401,197.46 405.5,196.82 410,196.00" fill="none" stroke="#ba3035" stroke-width="3.5"/>
     <circle cx="365" cy="157.75" r="3.5" fill="#2165bd"/>
