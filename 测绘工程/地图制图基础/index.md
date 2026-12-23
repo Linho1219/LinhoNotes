@@ -1,6 +1,6 @@
 # 地图制图基础
 
-<tag orange>更新中</tag>
+<tag green>已完结</tag>
 
 ## 课程概况
 
