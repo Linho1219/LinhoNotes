@@ -4,9 +4,9 @@ Private Function Mat(ByVal a As Double, ByVal b As Double, _
     ByVal c As Double, ByVal d As Double, _
     Optional ByVal tx As Double = 0, Optional ByVal ty As Double = 0) As Variant
   Dim m(0 To 2, 0 To 2) As Double
-  m(0, 0) = a: m(0, 1) = b
-  m(1, 0) = c: m(1, 1) = d
-  m(2, 0) = tx: m(2, 1) = ty: m(2, 2) = 1
+  m(0, 0) = a: m(0, 1) = b: m(0, 2) = tx
+  m(1, 0) = c: m(1, 1) = d: m(1, 2) = ty
+  m(2, 2) = 1
   Mat = m
 End Function
 
@@ -15,7 +15,7 @@ Private Function Translation(ByVal dx As Double, ByVal dy As Double) As Variant
 End Function
 
 Private Function Rotation(ByVal angle As Double) As Variant
-  Rotation = Mat(Cos(angle), Sin(angle), -Sin(angle), Cos(angle))
+  Rotation = Mat(Cos(angle), -Sin(angle), Sin(angle), Cos(angle))
 End Function
 
 ' 两个矩阵的行、列下标都从 0 开始
@@ -49,10 +49,10 @@ Private Function AroundAxis(ByVal cx As Double, ByVal cy As Double, _
     ByVal angle As Double, ByVal op As Variant) As Variant
   Dim m As Variant, turn As Variant
   turn = Rotation(angle)
-  m = Multiply(Translation(-cx, -cy), Transpose(turn))
-  m = Multiply(m, op)
-  m = Multiply(m, turn)
-  AroundAxis = Multiply(m, Translation(cx, cy))
+  m = Multiply(Transpose(turn), Translation(-cx, -cy))
+  m = Multiply(op, m)
+  m = Multiply(turn, m)
+  AroundAxis = Multiply(Translation(cx, cy), m)
 End Function
 
 Private Sub PlotShape(ByVal xy As Variant, ByVal m As Variant, _
@@ -61,8 +61,8 @@ Private Sub PlotShape(ByVal xy As Variant, ByVal m As Variant, _
   ReDim v(0 To UBound(xy))
   For i = 0 To UBound(xy) Step 2
     x = xy(i): y = xy(i + 1)
-    v(i) = x * m(0, 0) + y * m(1, 0) + m(2, 0)
-    v(i + 1) = x * m(0, 1) + y * m(1, 1) + m(2, 1)
+    v(i) = m(0, 0) * x + m(0, 1) * y + m(0, 2)
+    v(i + 1) = m(1, 0) * x + m(1, 1) * y + m(1, 2)
     Debug.Print v(i), v(i + 1)
   Next i
   Set pl = ThisDrawing.ModelSpace.AddLightWeightPolyline(v)
