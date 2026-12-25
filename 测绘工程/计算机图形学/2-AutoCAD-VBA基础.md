@@ -108,6 +108,39 @@ isVisible = True
 
 - 布尔型字面量为 `True` 和 `False`
 
+### 类型转换
+
+VBA 中常用的类型转换函数有：
+
+- `CInt`：转换为整型 `Integer`，四舍五入
+- `CLng`：转换为长整型 `Long`，四舍五入
+- `CDbl`：转换为双精度浮点 `Double`
+- `CSng`：转换为单精度浮点 `Single`
+- `CStr`：转换为字符串 `String`
+- `CVar`：转换为 `Variant` 类型
+
+### 结构体
+
+结构体必须定义在模块顶部。
+
+```vb
+Type EdgeInfo
+  yMin As Long
+  yMax As Long
+  x As Double
+End Type
+```
+
+然后使用 `.` 访问成员：
+
+```vb
+Dim edge As EdgeInfo;
+
+edge.yMin = 1
+edge.yMax = 5
+edge.x = 2
+```
+
 ### 常量
 
 常量必须提供初始值。常量声明语法：
@@ -138,8 +171,7 @@ Const X_MAX As Double = 460000
 > VB 的 `Const` 常量类似于 C++ 的编译期常量 `constexpr`，不能由运行时决定。
 >
 > ```vb
-> Const PI As Double = 4 * Atn(1) ' [!code error]
-> ' 编译错误: 要求常数表达式
+> Const PI As Double = 4 * Atn(1) ' [!code error] 编译错误: 要求常数表达式
 > ```
 >
 > VB 没有内建的圆周率 $\pi$ 常量。所以最佳实践就是朴素地硬编码：
@@ -207,8 +239,7 @@ Debug.Print coords(0) ' 2
 >
 > ```vb
 > Dim dynamicArr() As Double
-> Debug.Print LBound(dynamicArr) ' [!code error]
-> ' 运行时错误 '9': 下标越界
+> Debug.Print LBound(dynamicArr) ' [!code error] 运行时错误 '9': 下标越界
 > ```
 
 除了这两种数组之外，还有一个 `Array` 函数可以构造 `Variant` 型数组：
@@ -243,33 +274,56 @@ names = Array("Alice", "Bob", "Castorice")
 注意：`/`、`\`、`Mod` 三种除法在除数为零时均会报错。
 
 ```vb
-MsgBox 1 / 0 ' [!code error]
-' 运行时错误 '11': 除数为零
+MsgBox 1 / 0 ' [!code error] 运行时错误 '11': 除数为零
 ```
+
+此外还有一些常用数学函数：
+
+- `Abs` 绝对值
+- `Sgn` 取符号（正数返回 `1`，零返回 `0`，负数返回 `-1`）
+- `Sin` 正弦（参数为弧度，下同）
+- `Cos` 余弦
+- `Tan` 正切
+- `Atn` 反正切
+- `Int` 向下取整
+- `Fix` 向零取整
+- `Round` 四舍五入取整（向偶数）
+
+向上取整可使用 `-Int(-x)`。
 
 ### 比较运算符
 
-| 运算符 | 含义     |
-| ------ | -------- |
-| `=`    | 等于     |
-| `<>`   | 不等于   |
-| `>`    | 大于     |
-| `<`    | 小于     |
-| `>=`   | 大于等于 |
-| `<=`   | 小于等于 |
+- `=` 等于
+- `<>` 不等于
+- `>` 大于
+- `<` 小于
+- `>=` 大于等于
+- `<=` 小于等于
 
 数值比较大小，字符串比较字典序。
 
 ### 逻辑运算符
 
-| 运算符 | 含义     |
-| ------ | -------- |
-| `Not`  | 逻辑非   |
-| `And`  | 逻辑与   |
-| `Or`   | 逻辑或   |
-| `Xor`  | 逻辑异或 |
+- `Not` 逻辑非
+- `And` 逻辑与
+- `Or` 逻辑或
+- `Xor` 逻辑异或
 
 优先级为 `Not` > `And` > `Or` > `Xor`。
+
+### 判断表达式
+
+类似其他语言中的三元运算符 `c ? v1 : v2`，VBA 提供了 `IIf` 函数，第一个参数为条件表达式，其为真时返回第二个参数，为假时返回第三个参数。
+
+```vb
+Dim num as Long
+
+num = 120
+Debug.Print IIf(num > 100, "Large", "Small") ' Large
+
+num = 80
+Debug.Print IIf(num > 100, "Large", "Small") ' Small
+```
 
 ## 流程控制
 
@@ -492,8 +546,7 @@ Sub test1()
   a = 1 / 0 ' 错误忽略，继续执行
 
   On Error GoTo 0
-  b = 1 / 0  ' [!code error]
-  ' 运行时错误 '11': 除数为零
+  b = 1 / 0 ' [!code error] 运行时错误 '11': 除数为零
 End Sub
 
 Sub test2()
@@ -534,7 +587,9 @@ Next ent
 MsgBox "共有 " & count & "个 AcadLine"
 ```
 
-**特别地，对于对象变量，赋值需要使用 `Set` 关键字**：
+### 对象引用
+
+**特别地，对于非基本数据类型（对象），不能直接赋值，需要使用 `Set` 关键字建立引用**：
 
 ```vb
 Dim ms As AcadModelSpace
@@ -543,8 +598,34 @@ Dim ms As AcadModelSpace
 Set ms = ThisDrawing.ModelSpace
 
 ' 错误：直接赋值
-ms = ThisDrawing.ModelSpace ' [!code error]
-' 编译错误: 参数不可选
+ms = ThisDrawing.ModelSpace ' [!code error] 编译错误: 参数不可选
+```
+
+建立引用后 `ms` 只是指向 `ThisDrawing.ModelSpace`，没有发生拷贝。要释放引用，使用 `Nothing`：
+
+```vb
+Set ms = Nothing
+```
+
+使用 `Type` 定义的结构体仍然是基本数据类型，不使用 `Set`。若对基本数据类型使用 `Set`，将报错。
+
+```vb
+Private Type TestType
+  Foo As Long
+End Type
+
+Sub TestSub()
+  Dim var1 As TestType, var2 As TestType
+  var1.Foo = 514
+  var2 = var1
+  var1.Foo = 114
+  Debug.Print var1.Foo & ", " & var2.Foo ' 114, 514
+End Sub
+
+Sub WrongSub()
+  Dim var1 As TestType, var2 As TestType
+  Set var2 = var1 ' [!code error] 编译错误: 要求对象
+End Sub
 ```
 
 ### 创建图形
