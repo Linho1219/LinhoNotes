@@ -20,6 +20,8 @@ import iconHeader from './node/site/favicon-header.ts'
 import nav from './node/site/nav.ts'
 import sidebar from './node/site/sidebar.ts'
 import getContributorPlugin from './node/vite/add-contributors.ts'
+import { groupIconMdPlugin } from 'vitepress-plugin-group-icons'
+import groupIcons from './node/vite/group-icons.ts'
 import mapShortUrl, {
   collectShortUrlPageData,
   generateShortUrlRedirects,
@@ -33,8 +35,6 @@ import mdCheckbox from 'markdown-it-task-lists'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { DefaultTheme, UserConfig } from 'vitepress'
-import { groupIconMdPlugin, groupIconVitePlugin } from 'vitepress-plugin-group-icons'
-import materialCodeIcons from './node/site/code-icons.ts'
 
 const alias = Object.entries(tsconfigApp.compilerOptions.paths).map(([key, value]) => ({
   find: key.replace(/\/\*$/, ''),
@@ -155,7 +155,7 @@ export default {
     assetsInclude: ['**/*.ggb', '**/*.geojson'],
     build: { chunkSizeWarningLimit: 8192 },
     plugins: [
-      groupIconVitePlugin({ customIcon: materialCodeIcons }),
+      groupIcons(),
       paletteCSS(),
       mapShortUrl(),
       ...(process.env.NODE_ENV === 'production' && !process.env.DISABLE_CONTRIBUTORS
