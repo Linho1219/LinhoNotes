@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="290.788605" height="323.79007">
+	<defs />
+	<rect x="-46.3782959" y="-151.794052" width="92.7565918" height="303.588104" stroke="none" fill="#FF0000" fill-opacity="0.192156851" transform="matrix(0.454545 0 -0 0.454545 29.5811 77.4973)" />
+	<rect x="-46.3780518" y="-151.794037" width="92.7561035" height="303.588074" stroke="none" fill="#FF0000" fill-opacity="0.192156851" transform="matrix(0.454545 0 -0 0.454545 261.208 77.4973)" />
+	<rect x="-61.8981628" y="-151.793976" width="123.796326" height="303.587952" stroke="none" fill="#FF0000" fill-opacity="0.192156851" transform="matrix(0.454545 0 -0 0.454545 36.6356 246.293)" />
+	<rect x="-61.8980103" y="-151.793976" width="123.796021" height="303.587952" stroke="none" fill="#FF0000" fill-opacity="0.192156851" transform="matrix(0.454545 0 -0 0.454545 254.153 246.293)" />
+	<rect x="-115.655304" y="-115.655182" width="231.310608" height="231.310364" stroke="none" fill="#000000" fill-opacity="0.19607842" transform="matrix(0.454545 0 -0 0.454545 61.0704 71.9797)" />
+	<path d="M -115.655 -115.655 L 115.655 -115.655, 115.655 115.655, -115.655 115.655 Z" fill="none" stroke="#000000" stroke-width="2.9333334" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.454545 0 -0 0.454545 61.0704 71.9797)" />
+	<rect x="-115.65506" y="-115.655167" width="231.31012" height="231.310333" stroke="none" fill="#000000" fill-opacity="0.19607842" transform="matrix(0.454545 0 -0 0.454545 103.232 74.7384)" />
+	<path d="M -115.655 -115.655 L 115.655 -115.655, 115.655 115.655, -115.655 115.655 Z" fill="none" stroke="#000000" stroke-width="2.9333334" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.454545 0 -0 0.454545 103.232 74.7384)" />
+	<rect x="-115.655029" y="-115.655212" width="231.310059" height="231.310425" stroke="none" fill="#000000" fill-opacity="0.19607842" transform="matrix(0.454545 0 -0 0.454545 145.394 77.4973)" />
+	<path d="M -115.655 -115.655 L 115.655 -115.655, 115.655 115.655, -115.655 115.655 Z" fill="none" stroke="#000000" stroke-width="2.9333334" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.454545 0 -0 0.454545 145.394 77.4973)" />
+	<rect x="-115.654968" y="-115.655182" width="231.309937" height="231.310364" stroke="none" fill="#000000" fill-opacity="0.19607842" transform="matrix(0.454545 0 -0 0.454545 187.556 80.2561)" />
+	<path d="M -115.655 -115.655 L 115.655 -115.655, 115.655 115.655, -115.655 115.655 Z" fill="none" stroke="#000000" stroke-width="2.9333334" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.454545 0 -0 0.454545 187.556 80.2561)" />
+	<rect x="-115.654968" y="-115.655243" width="231.309937" height="231.310486" stroke="none" fill="#000000" fill-opacity="0.19607842" transform="matrix(0.454545 0 -0 0.454545 229.718 83.0149)" />
+	<path d="M -115.655 -115.655 L 115.655 -115.655, 115.655 115.655, -115.655 115.655 Z" fill="none" stroke="#000000" stroke-width="2.9333334" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.454545 0 -0 0.454545 229.718 83.0149)" />
+	<rect x="-115.655304" y="-115.65509" width="231.310608" height="231.310181" stroke="none" fill="#000000" fill-opacity="0.19607842" transform="matrix(0.454545 0 -0 0.454545 61.0704 240.775)" />
+	<path d="M -115.655 -115.655 L 115.655 -115.655, 115.655 115.655, -115.655 115.655 Z" fill="none" stroke="#000000" stroke-width="2.9333334" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.454545 0 -0 0.454545 61.0704 240.775)" />
+	<rect x="-115.655151" y="-115.655212" width="231.310303" height="231.310425" stroke="none" fill="#000000" fill-opacity="0.19607842" transform="matrix(0.454545 0 -0 0.454545 117.286 244.454)" />
+	<path d="M -115.655 -115.655 L 115.655 -115.655, 115.655 115.655, -115.655 115.655 Z" fill="none" stroke="#000000" stroke-width="2.9333334" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.454545 0 -0 0.454545 117.286 244.454)" />
+	<rect x="-115.654785" y="-115.65509" width="231.30957" height="231.310181" stroke="none" fill="#000000" fill-opacity="0.19607842" transform="matrix(0.454545 0 -0 0.454545 173.502 248.132)" />
+	<path d="M -115.655 -115.655 L 115.655 -115.655, 115.655 115.655, -115.655 115.655 Z" fill="none" stroke="#000000" stroke-width="2.9333334" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.454545 0 -0 0.454545 173.502 248.132)" />
+	<rect x="-115.654968" y="-115.655151" width="231.309937" height="231.310303" stroke="none" fill="#000000" fill-opacity="0.19607842" transform="matrix(0.454545 0 -0 0.454545 229.718 251.811)" />
+	<path d="M -115.655 -115.655 L 115.655 -115.655, 115.655 115.655, -115.655 115.655 Z" fill="none" stroke="#000000" stroke-width="2.9333334" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.454545 0 -0 0.454545 229.718 251.811)" />
+	<rect x="-7.47766113" y="-151.794006" width="14.9553223" height="303.588013" stroke="none" fill="#E50500" fill-opacity="0.301960766" transform="matrix(0.454545 0 -0 0.454545 117.651 245.305)" />
+	<rect x="-7.47766113" y="-151.793976" width="14.9553223" height="303.587952" stroke="none" fill="#E50500" fill-opacity="0.301960766" transform="matrix(0.454545 0 -0 0.454545 173.901 246.293)" />
+</svg>
