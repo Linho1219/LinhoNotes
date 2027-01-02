@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="365" viewBox="0 0 730 365" role="img" aria-labelledby="title desc">
+  <title id="title">用阈值表示的三输入单输出网络</title>
+  <desc id="desc">连线上的数字是初始权重，输入单元编号为 1 至 3，隐藏单元为 4 和 5，输出单元为 6。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#425668"/></marker>
+  </defs>
+  <rect width="100%" height="100%" rx="8" fill="#fff"/>
+  <g stroke="#425668" stroke-width="1.8" fill="none" marker-end="url(#arrow)">
+    <path d="M97.8 73 L367.2 106.5"/>
+    <path d="M94.4 82.7 L371.2 255.2"/>
+    <path d="M97.3 184.2 L367.8 116.8"/>
+    <path d="M97.3 195.8 L367.8 263.2"/>
+    <path d="M94.4 297.3 L371.2 124.8"/>
+    <path d="M97.8 307 L367.2 273.5"/>
+    <path d="M417.9 117.2 L623.3 181.6"/>
+    <path d="M417.9 262.8 L623.3 198.4"/>
+  </g>
+  <g text-anchor="middle" font-family="Arial, Microsoft YaHei, sans-serif" font-size="21">
+    <g fill="#233a50" stroke="#fff" stroke-width="8" stroke-linejoin="round" paint-order="stroke" font-size="18">
+      <text transform="translate(218.5 88) rotate(7.1)" y="6">0.2</text>
+      <text transform="translate(143 113) rotate(31.9)" y="6">−0.3</text>
+      <text transform="translate(292.3 135.6) rotate(-14.0)" y="6">0.4</text>
+      <text transform="translate(292.3 244.4) rotate(14.0)" y="6">0.1</text>
+      <text transform="translate(143 267) rotate(-31.9)" y="6">−0.5</text>
+      <text transform="translate(218.5 292) rotate(-7.1)" y="6">0.2</text>
+      <text transform="translate(517.4 148.4) rotate(17.4)" y="6">−0.3</text>
+      <text transform="translate(517.4 231.6) rotate(-17.4)" y="6">−0.2</text>
+    </g>
+    <text x="74" y="27" font-size="18" font-weight="bold" fill="#275980">输入</text>
+    <circle cx="74" cy="70" r="24" stroke="#275980" stroke-width="2" fill="#eaf4fc"/><text x="74" y="77" fill="#275980" font-weight="bold">1</text>
+    <circle cx="74" cy="190" r="24" stroke="#275980" stroke-width="2" fill="#eaf4fc"/><text x="74" y="197" fill="#275980" font-weight="bold">2</text>
+    <circle cx="74" cy="310" r="24" stroke="#275980" stroke-width="2" fill="#eaf4fc"/><text x="74" y="317" fill="#275980" font-weight="bold">3</text>
+    <text x="395" y="27" font-size="18" font-weight="bold" fill="#086961">隐藏层</text>
+    <circle cx="395" cy="110" r="24" stroke="#086961" stroke-width="2" fill="#e5f5ef"/><text x="395" y="117" fill="#086961" font-weight="bold">4</text>
+    <circle cx="395" cy="270" r="24" stroke="#086961" stroke-width="2" fill="#e5f5ef"/><text x="395" y="277" fill="#086961" font-weight="bold">5</text>
+    <text x="650" y="27" font-size="18" font-weight="bold" fill="#99391a">输出层</text>
+    <circle cx="650" cy="190" r="24" stroke="#99391a" stroke-width="2" fill="#fff0e6"/><text x="650" y="197" fill="#99391a" font-weight="bold">6</text>
+    <g font-size="17" fill="#425668"><text x="74" y="116">1</text><text x="74" y="236">0</text><text x="74" y="355">1</text><text x="395" y="65">θ₄ = 0.4</text><text x="395" y="323">θ₅ = −0.2</text><text x="650" y="243">θ₆ = −0.1</text></g>
+  </g>
+</svg>

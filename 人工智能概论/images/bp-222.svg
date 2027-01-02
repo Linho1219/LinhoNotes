@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="320" viewBox="0 0 700 320" role="img" aria-labelledby="title desc">
+  <title id="title">两输入、两个隐藏单元、两输出的全连接网络</title>
+  <desc id="desc">各层分别用蓝、绿、橙三色表示。指向第一个隐藏单元的是权重 1 和 2，从它出发的权重为 5 和 7。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#425668"/></marker>
+  </defs>
+  <rect width="100%" height="100%" rx="8" fill="#fff"/>
+  <g stroke="#425668" stroke-width="1.8" fill="none" marker-end="url(#arrow)">
+    <path d="M95 86 L322 86"/>
+    <path d="M91.8 235.9 L325.8 100.1"/>
+    <path d="M91.8 98.1 L325.8 233.9"/>
+    <path d="M95 248 L322 248"/>
+    <path d="M374 86 L601 86"/>
+    <path d="M370.8 235.9 L604.8 100.1"/>
+    <path d="M370.8 98.1 L604.8 233.9"/>
+    <path d="M374 248 L601 248"/>
+  </g>
+  <g text-anchor="middle" font-family="Arial, Microsoft YaHei, sans-serif" font-size="21">
+    <g fill="#233a50" stroke="#fff" stroke-width="8" stroke-linejoin="round" paint-order="stroke" font-size="18">
+      <text transform="translate(210.5 86) rotate(0.0)" y="6">w₁ = 0.15</text>
+      <text transform="translate(268 133.6) rotate(-30.1)" y="6">w₂ = 0.20</text>
+      <text transform="translate(268 200.4) rotate(30.1)" y="6">w₃ = 0.25</text>
+      <text transform="translate(210.5 248) rotate(0.0)" y="6">w₄ = 0.30</text>
+      <text transform="translate(489.5 86) rotate(0.0)" y="6">w₅ = 0.40</text>
+      <text transform="translate(547 133.6) rotate(-30.1)" y="6">w₆ = 0.45</text>
+      <text transform="translate(547 200.4) rotate(30.1)" y="6">w₇ = 0.50</text>
+      <text transform="translate(489.5 248) rotate(0.0)" y="6">w₈ = 0.55</text>
+    </g>
+    <text x="71" y="27" font-size="18" font-weight="bold" fill="#275980">输入</text>
+    <circle cx="71" cy="86" r="24" stroke="#275980" stroke-width="2" fill="#eaf4fc"/><text x="71" y="93" fill="#275980" font-weight="bold">x₁</text>
+    <circle cx="71" cy="248" r="24" stroke="#275980" stroke-width="2" fill="#eaf4fc"/><text x="71" y="255" fill="#275980" font-weight="bold">x₂</text>
+    <text x="350" y="27" font-size="18" font-weight="bold" fill="#086961">隐藏层</text>
+    <circle cx="350" cy="86" r="24" stroke="#086961" stroke-width="2" fill="#e5f5ef"/><text x="350" y="93" fill="#086961" font-weight="bold">h₁</text>
+    <circle cx="350" cy="248" r="24" stroke="#086961" stroke-width="2" fill="#e5f5ef"/><text x="350" y="255" fill="#086961" font-weight="bold">h₂</text>
+    <text x="629" y="27" font-size="18" font-weight="bold" fill="#99391a">输出层</text>
+    <circle cx="629" cy="86" r="24" stroke="#99391a" stroke-width="2" fill="#fff0e6"/><text x="629" y="93" fill="#99391a" font-weight="bold">o₁</text>
+    <circle cx="629" cy="248" r="24" stroke="#99391a" stroke-width="2" fill="#fff0e6"/><text x="629" y="255" fill="#99391a" font-weight="bold">o₂</text>
+    <g font-size="17" fill="#425668"><text x="71" y="303">0.05，0.10</text><text x="350" y="303">偏置均为 0.35</text><text x="629" y="303">偏置均为 0.60</text></g>
+  </g>
+</svg>
