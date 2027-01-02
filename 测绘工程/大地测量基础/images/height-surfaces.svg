@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="644" height="302" viewBox="0 0 644 302">
+  <title>地面点 A 的大地高、正高与正常高</title>
+  <desc>右侧按左图 A 点处的高度标注。忽略铅垂线和法线的差异，大地高可以分为正高与大地水准面差距，或正常高与高程异常。本图中似大地水准面高于大地水准面。</desc>
+  <defs>
+    <path id="tip" d="M0 0l-4.5 11 4.5-2 4.5 2Z"/>
+  </defs>
+  <g fill="none" stroke-width="2.4" stroke-linecap="round">
+    <path d="M10 111Q47 106 76 83T132 68C164 76 181 44 221 44" stroke="#2c714c"/>
+    <path d="M10 164C94 140 134 182 221 154" stroke="#12639c"/>
+    <path d="M10 217C66 193 147 204 221 209" stroke="#ad5500"/>
+    <path d="M10 283Q120 272 221 272" stroke="#343941"/>
+    <path d="M221 44V272" stroke="#343941" stroke-width="1.5"/>
+  </g>
+  <g stroke-dasharray="5 5" stroke-width="1.35" fill="none">
+    <path d="M221 44H629" stroke="#2c714c"/>
+    <path d="M221 154H629" stroke="#12639c"/>
+    <path d="M221 209H629" stroke="#ad5500"/>
+    <path d="M221 272H629" stroke="#343941"/>
+  </g>
+  <circle cx="221" cy="44" r="4.5" fill="#2c714c"/>
+  <circle cx="221" cy="154" r="4" fill="#12639c"/>
+  <circle cx="221" cy="209" r="4" fill="#ad5500"/>
+  <circle cx="221" cy="272" r="4" fill="#343941"/>
+  <g fill="#343941">
+    <path d="M288 48V268" stroke="#343941" stroke-width="2"/>
+    <use href="#tip" transform="translate(288 44)"/>
+    <use href="#tip" transform="translate(288 272) rotate(180)"/>
+  </g>
+  <g fill="#ad5500">
+    <path d="M405 48V205M405 213V268" stroke="#ad5500" stroke-width="2"/>
+    <use href="#tip" transform="translate(405 44)"/>
+    <use href="#tip" transform="translate(405 209) rotate(180)"/>
+    <use href="#tip" transform="translate(405 209)"/>
+    <use href="#tip" transform="translate(405 272) rotate(180)"/>
+  </g>
+  <g fill="#12639c">
+    <path d="M521 48V150M521 158V268" stroke="#12639c" stroke-width="2"/>
+    <use href="#tip" transform="translate(521 44)"/>
+    <use href="#tip" transform="translate(521 154) rotate(180)"/>
+    <use href="#tip" transform="translate(521 154)"/>
+    <use href="#tip" transform="translate(521 272) rotate(180)"/>
+  </g>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">
+    <text x="23" y="71" fill="#2c714c">地面</text>
+    <text x="23" y="140" fill="#12639c">似大地水准面</text>
+    <text x="23" y="194" fill="#ad5500">大地水准面</text>
+    <text x="23" y="261" fill="#343941">参考椭球面</text>
+    <text x="302" y="103" fill="#343941">大地高</text>
+    <text x="419" y="103" fill="#ad5500">正高</text>
+    <text x="535" y="103" fill="#12639c">正常高</text>
+  </g>
+  <g font-family="Cambria, Times New Roman, serif" font-size="25" font-style="italic">
+    <text x="213" y="30" fill="#2c714c">A</text>
+    <text x="302" y="133" fill="#343941">H</text>
+    <text x="419" y="133" fill="#ad5500">H<tspan dx="2" dy="-12" font-size="17">g</tspan></text>
+    <text x="535" y="133" fill="#12639c">H<tspan dx="2" dy="-12" font-size="17">γ</tspan></text>
+    <text x="419" y="249" fill="#ad5500">N</text>
+    <text x="535" y="198" fill="#12639c">ζ</text>
+  </g>
+</svg>

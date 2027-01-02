@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="628" height="275" viewBox="0 0 628 275">
+  <title>改变协方差位置基准和方位基准</title>
+  <desc>两组相同的三角形。左图仅重合 i 点，虚线三角形绕 i 整体顺时针转过一个角度。右图再重合 ij 方向，两组点恰好重合。</desc>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#323c48" font-size="17" text-anchor="middle">
+    <text x="155" y="25">只重合起点</text>
+    <text x="472" y="25">再重合起始方向</text>
+  </g>
+  <path stroke="#a4aab0" stroke-dasharray="4 5" d="M314 9v254"/>
+  <g fill="#e5f3fa" stroke="#196795" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M42 184H250L153 57Z"/>
+    <path d="M358 184H566L469 57Z"/>
+  </g>
+  <g stroke="#ad5000" fill="none" stroke-linejoin="round">
+    <path stroke-dasharray="7 5" stroke-width="2.8" d="M42 184H250L153 57Z" transform="rotate(17 42 184)"/>
+    <path stroke-dasharray="7 5" stroke-width="2.8" d="M358 184H566L469 57Z"/>
+    <path stroke-width="1.6" d="M98 184A56 56 0 0 1 95.55 200.37M108.48 107.94A101 101 0 0 1 127.82 130.70M250 184A208 208 0 0 1 240.91 244.81"/>
+  </g>
+  <g stroke="#196795" stroke-width="2.2" fill="white">
+    <circle cx="42" cy="184" r="5"/><circle cx="250" cy="184" r="5"/><circle cx="153" cy="57" r="5"/>
+    <circle cx="358" cy="184" r="5"/><circle cx="566" cy="184" r="5"/><circle cx="469" cy="57" r="5"/>
+  </g>
+  <g fill="#ad5000">
+    <circle cx="42" cy="184" r="2.5"/><circle cx="240.91" cy="244.81" r="4.8"/><circle cx="185.28" cy="95" r="4.8"/>
+    <circle cx="358" cy="184" r="2.5"/><circle cx="566" cy="184" r="2.5"/><circle cx="469" cy="57" r="2.5"/>
+  </g>
+  <g font-family="Cambria, Times New Roman, serif" font-size="23" font-style="italic" fill="#1c4665">
+    <text x="24" y="193">i</text><text x="260" y="189">j</text><text x="130" y="61">k</text>
+    <g fill="#ad5000"><text x="250" y="253">j′</text><text x="196" y="91">k′</text><text x="125" y="206" font-size="19">δT</text></g>
+    <text x="343" y="210">i = i′</text><text x="548" y="210">j = j′</text><text x="484" y="62">k = k′</text>
+  </g>
+</svg>

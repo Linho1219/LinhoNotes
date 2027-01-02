@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="664" height="262" viewBox="0 0 664 262">
+  <title>同样两次同步观测，独立基线的两种选法</title>
+  <desc>蓝色为第一时段，橙色为第二时段。左图两次都取了由 C 到 D 的基线，构成重复边。右图两时段分别以 B 和 E 为中心选边，构成四边异步环 B、C、E、D。</desc>
+  <defs>
+    <marker id="blue" markerWidth="5" markerHeight="5" refX="4.9" refY="2.5" orient="auto">
+      <path d="M0 0 5 2.5 0 5Z" fill="#12639c"/>
+    </marker>
+    <marker id="orange" markerWidth="5" markerHeight="5" refX="4.9" refY="2.5" orient="auto">
+      <path d="M0 0 5 2.5 0 5Z" fill="#b15413"/>
+    </marker>
+    <g id="points">
+      <g stroke="#343941" stroke-width="2" fill="#fff">
+        <circle cx="28" cy="128" r="5"/>
+        <circle cx="91" cy="128" r="5"/>
+        <circle cx="166" cy="67" r="5"/>
+        <circle cx="166" cy="189" r="5"/>
+        <circle cx="241" cy="128" r="5"/>
+        <circle cx="304" cy="128" r="5"/>
+      </g>
+      <g fill="#202632" font-family="Cambria, Times New Roman, serif" font-style="italic" font-size="22" text-anchor="middle">
+        <text x="28" y="111">A</text>
+        <text x="83" y="111">B</text>
+        <text x="166" y="54">C</text>
+        <text x="166" y="216">D</text>
+        <text x="249" y="111">E</text>
+        <text x="304" y="111">F</text>
+      </g>
+    </g>
+  </defs>
+  <path d="M332 46V217" fill="none" stroke="#b2bcc6" stroke-dasharray="4 5"/>
+  <g stroke-width="2.7" fill="none">
+    <g stroke="#12639c" marker-end="url(#blue)">
+      <path d="M198 17h40"/>
+      <path d="M28 128H83"/>
+      <path d="M91 128 160 72"/>
+      <path d="M166 67C147 126 157 150 160 178"/>
+      <path d="M360 128H415"/>
+      <path d="M423 128 492 72"/>
+      <path d="M423 128 492 184"/>
+    </g>
+    <g stroke="#b15413" marker-end="url(#orange)">
+      <path d="M357 17h40"/>
+      <path d="M166 67C185 126 175 150 172 178"/>
+      <path d="M166 189 235 133"/>
+      <path d="M241 128H296"/>
+      <path d="M498 67 567 123"/>
+      <path d="M573 128 504 184"/>
+      <path d="M573 128H628"/>
+    </g>
+  </g>
+  <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#points"/>
+  <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#points" x="332"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" text-anchor="middle">
+    <text fill="#12639c" x="284" y="23">第一时段</text>
+    <text fill="#b15413" x="443" y="23">第二时段</text>
+    <text fill="#343941" x="166" y="246">重复边</text>
+    <text fill="#343941" x="498" y="246">四边异步环</text>
+  </g>
+</svg>

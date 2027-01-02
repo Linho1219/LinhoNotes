@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="666" height="322" viewBox="0 0 666 322">
+  <title>三角高程测量中球差和气差的符号</title>
+  <desc>P 为仪器中心，N 为照准目标。水平线 PC 高于通过 P 的水准面 PE，视线在 P 点的切线 PM 高于实际光路 PN。为便于说明，图中夸大两条曲线的弯曲，忽略两端铅垂线的交角。</desc>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#7a828f" stroke-width="1.3" stroke-dasharray="5 5">
+      <path d="M40 202H87 M40 256H87 M442 42H480 M442 68H480 M442 142H610 M442 202H480 M442 244H480 M442 298H610"/>
+      <path d="M442 42V68 M442 142V298"/>
+    </g>
+    <g stroke="#343941" stroke-width="2">
+      <path d="M90 202V256 M442 68V142"/>
+      <path d="M90 202H442 M430 202V190H442" stroke-width="1.45"/>
+      <path d="M154 202A64 64 0 0 0 148.26 175.52" stroke-width="1.5"/>
+      <path d="M79 256H101 M431 142H453"/>
+    </g>
+    <path d="M90 202Q266 202 442 244 M90 256Q266 256 442 298" stroke="#12639c" stroke-width="2.3"/>
+    <path d="M90 202L442 42" stroke="#984a00" stroke-width="1.8" stroke-dasharray="7 5"/>
+    <path d="M90 202Q266 122 442 68" stroke="#9f2764" stroke-width="2.5"/>
+    <g stroke-width="1.5">
+      <path d="M44 202V256 M39 202H49 M39 256H49 M476 68V142 M471 142H481 M606 142V298 M601 142H611 M601 298H611" stroke="#343941"/>
+      <path d="M476 42V68 M471 42H481 M471 68H481" stroke="#9f2764"/>
+      <path d="M476 202V244 M471 202H481 M471 244H481" stroke="#12639c"/>
+      <path d="M172 86H219L264 123" stroke="#984a00"/>
+      <path d="M341 142L326 128 316 110" stroke="#9f2764"/>
+    </g>
+  </g>
+  <g fill="#202632">
+    <circle cx="90" cy="202" r="4"/>
+    <circle cx="90" cy="256" r="3.8"/>
+    <circle cx="442" cy="142" r="3.8"/>
+    <circle cx="442" cy="68" r="4" fill="#9f2764"/>
+    <circle cx="442" cy="42" r="3.5" fill="#984a00"/>
+    <circle cx="442" cy="202" r="3.5"/>
+    <circle cx="442" cy="244" r="3.5" fill="#12639c"/>
+    <circle cx="442" cy="298" r="3.5" fill="#12639c"/>
+  </g>
+  <g font-family="Cambria, Times New Roman, serif" font-size="22" font-style="italic" fill="#202632">
+    <text x="70" y="190">P</text>
+    <text x="82" y="281">A</text>
+    <text x="418" y="148">B</text>
+    <text x="432" y="30" fill="#984a00">M</text>
+    <text x="420" y="102" fill="#9f2764">N</text>
+    <text x="408" y="193">C</text>
+    <text x="452" y="266" fill="#12639c">E</text>
+    <text x="416" y="316" fill="#12639c">F</text>
+    <text x="163" y="190">α</text>
+    <text x="265" y="193">D</text>
+    <text x="16" y="234">i<tspan dy="5" font-size="15">A</tspan></text>
+    <text x="491" y="111">v<tspan dy="5" font-size="15">B</tspan></text>
+    <text x="618" y="225">h<tspan dy="5" font-size="15">AB</tspan></text>
+    <text x="491" y="61" fill="#9f2764">D² / (2R′)</text>
+    <text x="491" y="229" fill="#12639c">D² / (2R)</text>
+  </g>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">
+    <text x="93" y="91" fill="#984a00">观测方向</text>
+    <text x="347" y="148" fill="#9f2764">光路</text>
+    <text x="219" y="248" fill="#12639c">水准面</text>
+  </g>
+</svg>

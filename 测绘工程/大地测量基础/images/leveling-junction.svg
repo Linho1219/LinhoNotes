@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="616" height="232" viewBox="0 0 616 232">
+  <title>三条水准路线的公共结点 B</title>
+  <desc>A、C、D 为已知点，B 为待定点。高差分别沿 A 到 B、B 到 C、D 到 B 的方向观测，边上标注观测高差和路线长度，图形未按比例绘制。</desc>
+  <g stroke="#166899" stroke-width="2.4" fill="none">
+    <path d="M52 69H292M308 69H560M300 184V76"/>
+  </g>
+  <g fill="#166899">
+    <path d="M282 63l14 6-14 6 3-6Z M550 63l14 6-14 6 3-6Z M294 91l6-14 6 14-6-3Z"/>
+  </g>
+  <g fill="#343941">
+    <path d="M43 60l10 17H33Z M573 60l10 17h-20Z M300 180l10 17h-20Z"/>
+    <circle cx="300" cy="69" r="7" fill="white" stroke="#343941" stroke-width="2.5"/>
+  </g>
+  <g text-anchor="middle" font-family="Cambria, Times New Roman, serif" font-size="20">
+    <g font-size="24" font-style="italic" fill="#212936">
+      <text x="43" y="45">A</text><text x="300" y="45">B</text>
+      <text x="573" y="45">C</text><text x="278" y="198">D</text>
+    </g>
+    <g fill="#166899">
+      <text x="170" y="52">+1.323 m</text><text x="437" y="52">−0.417 m</text><text x="360" y="137">+0.186 m</text>
+    </g>
+    <g fill="#343941">
+      <text x="170" y="96">1 km</text><text x="437" y="96">4 km</text><text x="255" y="137">0.8 km</text>
+      <text x="45" y="107">12.000 m</text><text x="571" y="107">12.901 m</text><text x="300" y="224">13.134 m</text>
+    </g>
+  </g>
+</svg>
